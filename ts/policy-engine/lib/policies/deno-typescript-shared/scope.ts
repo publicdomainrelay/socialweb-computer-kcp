@@ -175,7 +175,14 @@ export async function scopeDecide(opts: ScopeDecideOpts): Promise<PolicyResult |
       continue;
     }
     const needsSnapshot = policy.needsTrustSnapshot === true || policy.needsVouchSet === true;
-    if (needsSnapshot) snapshot ??= await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
+    if (needsSnapshot && !snapshot) {
+      try {
+        snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
+      } catch (err) {
+        firstDeny ??= { allow: false, violations: [{ msg: `scope denied by ${name}: ${String(err)}`, policyId: name }] };
+        continue;
+      }
+    }
     const verdict = policy.decide({
       did: counterpartyDid,
       selfDid,

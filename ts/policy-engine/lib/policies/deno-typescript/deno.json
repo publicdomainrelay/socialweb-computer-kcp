@@ -4,7 +4,7 @@
   "license": "Unlicense",
   "exports": "./mod.ts",
   "imports": {
-    "@publicdomainrelay/policy-deno-typescript-shared": "jsr:@publicdomainrelay/policy-deno-typescript-shared@^0",
+    "@publicdomainrelay/policy-deno-typescript-shared": "../deno-typescript-shared/mod.ts",
     "@std/cli": "jsr:@std/cli@^1.0.0"
   },
   "tasks": {

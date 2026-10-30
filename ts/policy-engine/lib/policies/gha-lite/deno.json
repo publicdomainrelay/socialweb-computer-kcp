@@ -4,7 +4,8 @@
   "license": "Unlicense",
   "exports": "./mod.ts",
   "imports": {
-    "@publicdomainrelay/policy-deno-typescript-shared": "jsr:@publicdomainrelay/policy-deno-typescript-shared@^0"
+    "@publicdomainrelay/policy-deno-typescript-shared": "../deno-typescript-shared/mod.ts",
+    "@publicdomainrelay/policy-deno-typescript": "../deno-typescript/mod.ts"
   },
   "tasks": {
     "gen-workflows": "deno run -A scripts/gen-workflows.ts",

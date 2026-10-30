@@ -5,6 +5,6 @@
   "exports": "./mod.ts",
   "imports": {
     "@atproto/common-web": "npm:@atproto/common-web@^0.5.0",
-    "@atproto/identity": "npm:@atproto/identity@^0.5.0"
+    "@atproto/identity": "npm:@atproto/identity@0.5.6"
   }
 }

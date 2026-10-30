@@ -32,7 +32,7 @@ async function bundleAction(name: string): Promise<void> {
     // --no-check: bundle without type-checking (deno check covers correctness).
     // --packages defaults to "bundle" so npm deps are inlined into the output.
     // Output goes to -o (new `deno bundle` treats all positionals as inputs).
-    args: ["bundle", "-I", "--no-check", src.pathname, "-o", dist.pathname],
+    args: ["bundle", "-I", "--no-check", "--frozen", src.pathname, "-o", dist.pathname],
     stdout: "inherit",
     stderr: "inherit",
   });
