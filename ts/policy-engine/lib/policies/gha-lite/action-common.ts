@@ -129,6 +129,16 @@ function trustResolvers(
   };
 }
 
+function needsTrustSnapshot(policy: Policy): boolean {
+  return policy.kind === "trust" && policy.needsTrustSnapshot === true;
+}
+
+async function denyUnseeded(policy: Policy, counterpartyDid: string, mode: string): Promise<void> {
+  const violations = [{ msg: `no trust snapshot is seeded for the counterparty ${counterpartyDid || "(none)"}`, policyId: policy.name }];
+  await writeOutputs({ allow: false, violations, fromCache: false, cacheKey: "" });
+  console.log(JSON.stringify({ policy: policy.name, allow: false, violations, mode }));
+}
+
 /**
  * Trust-only scope lane. Builds a ctx with the counterparty as subject, runs
  * the policy's decide() via scopeDecide; on abstain falls back to a full
@@ -154,6 +164,10 @@ async function evaluateScope(
   const rootRequesterDid = perspective === "requester" ? selfDid : counterpartyDid;
 
   const tr = trustResolvers(store, counterpartyDid);
+  if (needsTrustSnapshot(policy) && !tr) {
+    await denyUnseeded(policy, counterpartyDid, "scope");
+    return;
+  }
   const ctx = new PolicyEvalCtxImpl({
     policyName: policy.name,
     args,
@@ -172,8 +186,8 @@ async function evaluateScope(
     perspective,
     selfDid,
     counterpartyDid,
-    resolveOperatorDid: tr?.resolveOperatorDid ?? ((did) => ctx.resolveOperatorDid(did)),
-    getVouchedDids: tr?.getVouchedDids ?? ((did) => ctx.getVouchedDids(did)),
+    resolveOperatorDid: (did) => ctx.resolveOperatorDid(did),
+    getVouchedDids: (did) => ctx.getVouchedDids(did),
   });
 
   if (verdict !== undefined) {
@@ -217,6 +231,10 @@ export async function evaluatePolicyAction(policy: Policy): Promise<void> {
   }
 
   const tr = trustResolvers(store, input("counterparty-did") || "");
+  if (needsTrustSnapshot(policy) && !tr) {
+    await denyUnseeded(policy, input("counterparty-did"), "full");
+    return;
+  }
   const ctx = await createPolicyCtx({
     policyName: policy.name,
     args,

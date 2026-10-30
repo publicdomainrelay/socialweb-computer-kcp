@@ -120,6 +120,7 @@ export interface TrustPolicy {
   readonly name: string;
   readonly description: string;
   readonly needsVouchSet?: boolean;
+  readonly needsTrustSnapshot?: boolean;
   decide(input: PreFilterInput): boolean | undefined;
   evaluate(ctx: PolicyEvalCtx): Promise<PolicyResult>;
 }

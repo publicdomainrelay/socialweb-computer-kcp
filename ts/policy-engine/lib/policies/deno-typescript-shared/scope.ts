@@ -75,8 +75,8 @@ function assertPolicyPerspectiveSide(
   }
 }
 
-/** A sync trust snapshot over async resolvers, for decide(). */
-async function buildTrustSnapshot(
+/** A sync trust snapshot over async resolvers, for decide() and evaluate(). */
+export async function buildTrustSnapshot(
   resolveOperatorDid: (did: string) => Promise<string | null>,
   getVouchedDids: (did: string) => Promise<Set<string>>,
   selfDid: string,
@@ -99,6 +99,7 @@ async function buildTrustSnapshot(
   await vouches(selfDid);
   await vouches(selfOp);
   if (coOp && coOp !== selfDid && coOp !== selfOp) await vouches(coOp);
+  if (counterpartyDid && !trustedOps.has(counterpartyDid)) await vouches(counterpartyDid);
 
   const operatorOf = new Map<string, string>([[selfDid, selfOp]]);
   if (coOp) operatorOf.set(counterpartyDid, coOp);
@@ -151,7 +152,7 @@ export async function scopeDecide(opts: ScopeDecideOpts): Promise<PolicyResult |
   const { registry, named, perspective, selfDid, counterpartyDid, resolveOperatorDid, getVouchedDids } = opts;
   if (!Array.isArray(named) || named.length === 0) return undefined;
 
-  const snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
+  let snapshot: TrustQuery | undefined;
 
   let abstained = false;
   let firstDeny: PolicyResult | undefined;
@@ -173,12 +174,14 @@ export async function scopeDecide(opts: ScopeDecideOpts): Promise<PolicyResult |
       abstained = true;
       continue;
     }
+    const needsSnapshot = policy.needsTrustSnapshot === true || policy.needsVouchSet === true;
+    if (needsSnapshot) snapshot ??= await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
     const verdict = policy.decide({
       did: counterpartyDid,
       selfDid,
-      vouchedDids: flatVouched(snapshot),
+      vouchedDids: needsSnapshot && snapshot ? flatVouched(snapshot) : undefined,
       args,
-      query: snapshot,
+      query: needsSnapshot ? snapshot : undefined,
     });
     if (verdict === undefined) {
       abstained = true;

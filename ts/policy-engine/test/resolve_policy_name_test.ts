@@ -90,7 +90,7 @@ Deno.test("scopeDecide allows a vouched counterparty under tangled-vouch", async
   assertEquals(result?.allow, true);
 });
 
-Deno.test("scopeDecide abstains (undefined) when the graph cannot decide", async () => {
+Deno.test("scopeDecide denies under only-me when the counterparty has no verified operator, as full does", async () => {
   const result = await scopeDecide({
     registry: REG,
     named: [{ name: "only-me", args: {} }],
@@ -100,5 +100,5 @@ Deno.test("scopeDecide abstains (undefined) when the graph cannot decide", async
     resolveOperatorDid: async (did) => (did === "did:plc:bidder" ? "did:plc:op" : null),
     getVouchedDids: async () => new Set(),
   });
-  assertEquals(result, undefined);
+  assertEquals(result?.allow, false);
 });

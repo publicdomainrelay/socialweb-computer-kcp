@@ -5,8 +5,8 @@
  * ATProto network data, the same way the sandbox host bridge does:
  *
  *   resolve(ref)            → com.atproto.repo.getRecord on the strongRef uri
- *   resolveOperatorDid(did) → badgeBlueKeys scan for bidder/requester_associate
- *   getVouchedDids(did)     → sh.tangled.graph.vouch listing (rkey = vouched did)
+ *   resolveOperatorDid(did) -> the host trust snapshot only (rejects without one)
+ *   getVouchedDids(did)     -> the host trust snapshot only (rejects without one)
  *
  * There is no single `service`: the PDS for every repo is derived from the DID
  * via the PLC directory (`IdResolver` + `getPdsEndpoint`, mirroring
@@ -29,13 +29,7 @@ import {
   RECORD_VALUE_FILE,
   type CacheStore,
 } from "./cache.ts";
-import {
-  BADGE_BLUE_KEYS_NSID,
-  BIDDER_ASSOCIATE,
-  REQUESTER_ASSOCIATE,
-  VOUCH_NSID,
-  splitAtUri,
-} from "./constants.ts";
+import { splitAtUri } from "./constants.ts";
 import type {
   Policy,
   PolicyArgs,
@@ -68,12 +62,16 @@ export interface PolicyEvalCtxImplOpts {
   plcUrl?: string;
   /** Override resolve entirely. Default: getRecord against the repo's PDS, cached. */
   resolve?: (ref: StrongRef) => Promise<Record<string, unknown>>;
-  /** Override resolveOperatorDid entirely. Default: badgeBlueKeys scan via the repo's PDS. */
+  /** The host trust snapshot's operator lookup. Default: rejects. */
   resolveOperatorDid?: (did: string) => Promise<string | null>;
-  /** Override getVouchedDids entirely. Default: vouch listing via the repo's PDS. */
+  /** The host trust snapshot's vouch lookup. Default: rejects. */
   getVouchedDids?: (did: string) => Promise<Set<string>>;
   /** Override the default structured logger. */
   log?: (level: string, msg: string, meta?: Record<string, unknown>) => void;
+}
+
+function noTrustSnapshot(did: string): Promise<never> {
+  return Promise.reject(new Error(`no trust snapshot is seeded for ${did}: operator and vouch lookups come only from the host snapshot`));
 }
 
 export class PolicyEvalCtxImpl implements PolicyEvalCtx {
@@ -119,8 +117,8 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
     this.#log = opts.log;
 
     this.#resolve = opts.resolve ?? ((ref) => this.#resolveCached(ref));
-    this.#resolveOperatorDid = opts.resolveOperatorDid ?? ((did) => this.#resolveOperatorFromBadgeBlueKeys(did));
-    this.#getVouchedDids = opts.getVouchedDids ?? ((did) => this.#vouchedDidsFromGraph(did));
+    this.#resolveOperatorDid = opts.resolveOperatorDid ?? noTrustSnapshot;
+    this.#getVouchedDids = opts.getVouchedDids ?? noTrustSnapshot;
   }
 
   /** Satisfies PolicyEvalCtx.resolve — getRecord on the strongRef, cached under rec/<uri>/<cid> when a store is present. */
@@ -128,12 +126,12 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
     return this.#resolve(ref);
   }
 
-  /** Satisfies PolicyEvalCtx.resolveOperatorDid — operator of a DID via badgeBlueKeys. */
+  /** Satisfies PolicyEvalCtx.resolveOperatorDid from the injected snapshot. */
   async resolveOperatorDid(did: string): Promise<string | null> {
     return this.#resolveOperatorDid(did);
   }
 
-  /** Satisfies PolicyEvalCtx.getVouchedDids — vouch/follow set via the Tangled graph. */
+  /** Satisfies PolicyEvalCtx.getVouchedDids from the injected snapshot. */
   async getVouchedDids(did: string): Promise<Set<string>> {
     return this.#getVouchedDids(did);
   }
@@ -204,73 +202,6 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
     if (!res.ok) throw new Error(`getRecord ${ref.uri} failed: ${res.status}`);
     const data = await res.json() as { value?: unknown };
     return (data.value ?? {}) as Record<string, unknown>;
-  }
-
-  /** Paginated com.atproto.repo.listRecords via the repo's PDS (PDS caps pages at 100). */
-  async #listRecords(
-    repo: string,
-    collection: string,
-    limit = 100,
-  ): Promise<Array<{ uri: string; value: Record<string, unknown> }>> {
-    const pds = await this.#pdsFor(repo);
-    const all: Array<{ uri: string; value: Record<string, unknown> }> = [];
-    let cursor: string | undefined;
-    const pageLimit = Math.min(limit, 100);
-    do {
-      const url = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
-      url.searchParams.set("repo", repo);
-      url.searchParams.set("collection", collection);
-      url.searchParams.set("limit", String(pageLimit));
-      if (cursor) url.searchParams.set("cursor", cursor);
-      const res = await fetch(url);
-      if (!res.ok) break;
-      const data = await res.json() as { records: Array<{ uri: string; value: unknown }>; cursor?: string };
-      for (const r of data.records) {
-        all.push({ uri: r.uri, value: r.value as Record<string, unknown> });
-      }
-      cursor = data.cursor;
-    } while (cursor && all.length < limit);
-    return all.slice(0, limit);
-  }
-
-  /**
-   * Operator of a DID: a badgeBlueKeys record whose challenge is the subject's
-   * own DID and whose keyId is the operator. Bidders mint bidder_associate,
-   * requesters mint requester_associate — both point at the same operator, so
-   * either resolves it. A subject with no association has no separate operator.
-   */
-  async #resolveOperatorFromBadgeBlueKeys(did: string): Promise<string | null> {
-    try {
-      const records = await this.#listRecords(did, BADGE_BLUE_KEYS_NSID, 100);
-      for (const r of records) {
-        const v = r.value;
-        if (v.challenge !== did) continue;
-        const service = v.service;
-        if (service !== BIDDER_ASSOCIATE && service !== REQUESTER_ASSOCIATE) continue;
-        const keyId = v.keyId;
-        if (typeof keyId === "string" && keyId.startsWith("did:")) return keyId;
-      }
-    } catch (err) {
-      this.#emit("warn", "resolveOperatorDid failed", { did, error: String(err) });
-    }
-    return null;
-  }
-
-  /** Vouch set: sh.tangled.graph.vouch records whose rkey is the vouched DID. */
-  async #vouchedDidsFromGraph(did: string): Promise<Set<string>> {
-    const vouched = new Set<string>();
-    try {
-      const records = await this.#listRecords(did, VOUCH_NSID, 100);
-      for (const r of records) {
-        const v = r.value;
-        if (v.kind === "denounce") continue;
-        const rkey = r.uri.split("/").pop() ?? "";
-        if (rkey.startsWith("did:")) vouched.add(rkey);
-      }
-    } catch (err) {
-      this.#emit("warn", "getVouchedDids failed", { did, error: String(err) });
-    }
-    return vouched;
   }
 
   toJSON(): Record<string, unknown> {
