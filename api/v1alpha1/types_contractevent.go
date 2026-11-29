@@ -30,19 +30,19 @@ const (
 )
 
 const (
-	ContractEventNSIDGuestPublicKey = "com.publicdomainrelay.temp.compute.events.guest.publicKey"
+	ContractEventNSIDGuestPublicKey = "computer.socialweb.compute.events.guest.publicKey"
 
-	ContractEventNSIDGuestSignalWebRTC = "com.publicdomainrelay.temp.compute.events.guest.signalWebRTC"
+	ContractEventNSIDGuestSignalWebRTC = "computer.socialweb.compute.events.guest.signalWebRTC"
 
-	ContractEventNSIDGuestSecrets = "com.publicdomainrelay.temp.compute.events.guest.secrets"
+	ContractEventNSIDGuestSecrets = "computer.socialweb.compute.events.guest.secrets"
 
-	ContractEventNSIDGuestAgentStart = "com.publicdomainrelay.temp.compute.events.guest.agentStart"
+	ContractEventNSIDGuestAgentStart = "computer.socialweb.compute.events.guest.agentStart"
 
-	ContractEventNSIDGuestSecretsUpdated = "com.publicdomainrelay.temp.compute.events.guest.secretsUpdated"
+	ContractEventNSIDGuestSecretsUpdated = "computer.socialweb.compute.events.guest.secretsUpdated"
 
-	ContractEventNSIDGuestR2Start = "com.publicdomainrelay.temp.compute.events.guest.r2Start"
+	ContractEventNSIDGuestR2Start = "computer.socialweb.compute.events.guest.r2Start"
 
-	ContractEventNSIDGuestR2Release = "com.publicdomainrelay.temp.compute.events.guest.r2Release"
+	ContractEventNSIDGuestR2Release = "computer.socialweb.compute.events.guest.r2Release"
 )
 
 type ContractEventSpec struct {
@@ -50,7 +50,7 @@ type ContractEventSpec struct {
 
 	Direction ContractEventDirection `json:"direction,omitempty" apigen:"default=outbound,enum=outbound|inbound"`
 
-	NSID string `json:"nsid" apigen:"enum=com.publicdomainrelay.temp.compute.events.guest.publicKey|com.publicdomainrelay.temp.compute.events.guest.signalWebRTC|com.publicdomainrelay.temp.compute.events.guest.secrets|com.publicdomainrelay.temp.compute.events.guest.agentStart|com.publicdomainrelay.temp.compute.events.guest.secretsUpdated|com.publicdomainrelay.temp.compute.events.guest.r2Start|com.publicdomainrelay.temp.compute.events.guest.r2Release"`
+	NSID string `json:"nsid" apigen:"enum=computer.socialweb.compute.events.guest.publicKey|computer.socialweb.compute.events.guest.signalWebRTC|computer.socialweb.compute.events.guest.secrets|computer.socialweb.compute.events.guest.agentStart|computer.socialweb.compute.events.guest.secretsUpdated|computer.socialweb.compute.events.guest.r2Start|computer.socialweb.compute.events.guest.r2Release"`
 
 	Kind string `json:"kind,omitempty" apigen:"maxLength=32"`
 

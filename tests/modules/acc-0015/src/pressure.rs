@@ -13,8 +13,8 @@ use abi::{Call, Event, Handle, Run};
 use serde_json::{Value, json};
 use steps::{MIN, S, VM_TERMINATED, get_record, host, kube, out, secs, termination_rkey};
 
-const PRESSURE: &str = "com.publicdomainrelay.temp.compute.events.vm.memoryPressure";
-const OOM_KILLED: &str = "com.publicdomainrelay.temp.compute.events.vm.oomKilled";
+const PRESSURE: &str = "computer.socialweb.compute.events.vm.memoryPressure";
+const OOM_KILLED: &str = "computer.socialweb.compute.events.vm.oomKilled";
 
 /// internal/market/bidder/memory.go: MemoryRearmQuiet 5 min, MemoryTypeGap 10 min, MemoryPoll 15 s.
 const REARM_S: f64 = 300.0;
@@ -86,13 +86,13 @@ pub fn run(run: Run<Value>) -> Result<Handle, String> {
             s.set("offering");
             h = h.timer("deadline", 40 * MIN);
             h = match bidders.first() {
-                Some(b) => h.call(get_record("off", &format!("at://{}/com.publicdomainrelay.temp.market.offering/self", b["did"].as_str().unwrap_or_default()))),
+                Some(b) => h.call(get_record("off", &format!("at://{}/computer.socialweb.market.offering/self", b["did"].as_str().unwrap_or_default()))),
                 None => h.timer("offered", 1),
             };
         }
         Event::Timer { id } if id == "offretry" => {
             let b = bidders.first().cloned().unwrap_or_default();
-            h = h.call(get_record("off", &format!("at://{}/com.publicdomainrelay.temp.market.offering/self", b["did"].as_str().unwrap_or_default())));
+            h = h.call(get_record("off", &format!("at://{}/computer.socialweb.market.offering/self", b["did"].as_str().unwrap_or_default())));
         }
         Event::Timer { id } if id == "offered" && s.is("offering") => {
             s.set("held");

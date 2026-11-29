@@ -110,12 +110,12 @@ type Accept struct {
 }
 
 func (Accept) NSID() string {
-	return "com.publicdomainrelay.temp.market.accept"
+	return "computer.socialweb.market.accept"
 }
 
 func ParseAccept(value map[string]any) (*Accept, error) {
 	var out Accept
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.accept", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.accept", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -124,7 +124,7 @@ func ParseAccept(value map[string]any) (*Accept, error) {
 func (v Accept) MarshalJSON() ([]byte, error) {
 	type plain Accept
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.accept"
+		v.Type = "computer.socialweb.market.accept"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -153,12 +153,12 @@ type AcceptsFree struct {
 }
 
 func (AcceptsFree) NSID() string {
-	return "com.publicdomainrelay.temp.market.accepts.free"
+	return "computer.socialweb.market.accepts.free"
 }
 
 func ParseAcceptsFree(value map[string]any) (*AcceptsFree, error) {
 	var out AcceptsFree
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.accepts.free", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.accepts.free", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -167,7 +167,7 @@ func ParseAcceptsFree(value map[string]any) (*AcceptsFree, error) {
 func (v AcceptsFree) MarshalJSON() ([]byte, error) {
 	type plain AcceptsFree
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.accepts.free"
+		v.Type = "computer.socialweb.market.accepts.free"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -196,12 +196,12 @@ type AcceptsX402 struct {
 }
 
 func (AcceptsX402) NSID() string {
-	return "com.publicdomainrelay.temp.market.accepts.x402"
+	return "computer.socialweb.market.accepts.x402"
 }
 
 func ParseAcceptsX402(value map[string]any) (*AcceptsX402, error) {
 	var out AcceptsX402
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.accepts.x402", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.accepts.x402", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -210,7 +210,7 @@ func ParseAcceptsX402(value map[string]any) (*AcceptsX402, error) {
 func (v AcceptsX402) MarshalJSON() ([]byte, error) {
 	type plain AcceptsX402
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.accepts.x402"
+		v.Type = "computer.socialweb.market.accepts.x402"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -239,12 +239,12 @@ type Association struct {
 }
 
 func (Association) NSID() string {
-	return "com.publicdomainrelay.temp.market.association"
+	return "computer.socialweb.market.association"
 }
 
 func ParseAssociation(value map[string]any) (*Association, error) {
 	var out Association
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.association", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.association", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -253,7 +253,7 @@ func ParseAssociation(value map[string]any) (*Association, error) {
 func (v Association) MarshalJSON() ([]byte, error) {
 	type plain Association
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.association"
+		v.Type = "computer.socialweb.market.association"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -283,12 +283,12 @@ type AssociationRequest struct {
 }
 
 func (AssociationRequest) NSID() string {
-	return "com.publicdomainrelay.temp.market.associationRequest"
+	return "computer.socialweb.market.associationRequest"
 }
 
 func ParseAssociationRequest(value map[string]any) (*AssociationRequest, error) {
 	var out AssociationRequest
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.associationRequest", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.associationRequest", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -297,7 +297,7 @@ func ParseAssociationRequest(value map[string]any) (*AssociationRequest, error) 
 func (v AssociationRequest) MarshalJSON() ([]byte, error) {
 	type plain AssociationRequest
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.associationRequest"
+		v.Type = "computer.socialweb.market.associationRequest"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -358,12 +358,12 @@ type BadgeBlueKeys struct {
 }
 
 func (BadgeBlueKeys) NSID() string {
-	return "com.publicdomainrelay.temp.badgeBlueKeys"
+	return "computer.socialweb.badgeBlueKeys"
 }
 
 func ParseBadgeBlueKeys(value map[string]any) (*BadgeBlueKeys, error) {
 	var out BadgeBlueKeys
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.badgeBlueKeys", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.badgeBlueKeys", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -372,7 +372,7 @@ func ParseBadgeBlueKeys(value map[string]any) (*BadgeBlueKeys, error) {
 func (v BadgeBlueKeys) MarshalJSON() ([]byte, error) {
 	type plain BadgeBlueKeys
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.badgeBlueKeys"
+		v.Type = "computer.socialweb.badgeBlueKeys"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -403,12 +403,12 @@ type Bid struct {
 }
 
 func (Bid) NSID() string {
-	return "com.publicdomainrelay.temp.market.bid"
+	return "computer.socialweb.market.bid"
 }
 
 func ParseBid(value map[string]any) (*Bid, error) {
 	var out Bid
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.bid", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.bid", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -417,7 +417,7 @@ func ParseBid(value map[string]any) (*Bid, error) {
 func (v Bid) MarshalJSON() ([]byte, error) {
 	type plain Bid
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.bid"
+		v.Type = "computer.socialweb.market.bid"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -446,12 +446,12 @@ type BidsFree struct {
 }
 
 func (BidsFree) NSID() string {
-	return "com.publicdomainrelay.temp.market.bids.free"
+	return "computer.socialweb.market.bids.free"
 }
 
 func ParseBidsFree(value map[string]any) (*BidsFree, error) {
 	var out BidsFree
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.bids.free", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.bids.free", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -460,7 +460,7 @@ func ParseBidsFree(value map[string]any) (*BidsFree, error) {
 func (v BidsFree) MarshalJSON() ([]byte, error) {
 	type plain BidsFree
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.bids.free"
+		v.Type = "computer.socialweb.market.bids.free"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -492,12 +492,12 @@ type BidsX402 struct {
 }
 
 func (BidsX402) NSID() string {
-	return "com.publicdomainrelay.temp.market.bids.x402"
+	return "computer.socialweb.market.bids.x402"
 }
 
 func ParseBidsX402(value map[string]any) (*BidsX402, error) {
 	var out BidsX402
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.bids.x402", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.bids.x402", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -506,7 +506,7 @@ func ParseBidsX402(value map[string]any) (*BidsX402, error) {
 func (v BidsX402) MarshalJSON() ([]byte, error) {
 	type plain BidsX402
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.bids.x402"
+		v.Type = "computer.socialweb.market.bids.x402"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -533,12 +533,12 @@ type ComputeEventsGuestAgentStart struct {
 }
 
 func (ComputeEventsGuestAgentStart) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.agentStart"
+	return "computer.socialweb.compute.events.guest.agentStart"
 }
 
 func ParseComputeEventsGuestAgentStart(value map[string]any) (*ComputeEventsGuestAgentStart, error) {
 	var out ComputeEventsGuestAgentStart
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.agentStart", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.agentStart", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -547,7 +547,7 @@ func ParseComputeEventsGuestAgentStart(value map[string]any) (*ComputeEventsGues
 func (v ComputeEventsGuestAgentStart) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestAgentStart
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.agentStart"
+		v.Type = "computer.socialweb.compute.events.guest.agentStart"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -575,12 +575,12 @@ type ComputeEventsGuestImage struct {
 }
 
 func (ComputeEventsGuestImage) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.image"
+	return "computer.socialweb.compute.events.guest.image"
 }
 
 func ParseComputeEventsGuestImage(value map[string]any) (*ComputeEventsGuestImage, error) {
 	var out ComputeEventsGuestImage
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.image", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.image", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -589,7 +589,7 @@ func ParseComputeEventsGuestImage(value map[string]any) (*ComputeEventsGuestImag
 func (v ComputeEventsGuestImage) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestImage
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.image"
+		v.Type = "computer.socialweb.compute.events.guest.image"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -623,12 +623,12 @@ type ComputeEventsGuestMemoryPressure struct {
 }
 
 func (ComputeEventsGuestMemoryPressure) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.memoryPressure"
+	return "computer.socialweb.compute.events.guest.memoryPressure"
 }
 
 func ParseComputeEventsGuestMemoryPressure(value map[string]any) (*ComputeEventsGuestMemoryPressure, error) {
 	var out ComputeEventsGuestMemoryPressure
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.memoryPressure", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.memoryPressure", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -637,7 +637,7 @@ func ParseComputeEventsGuestMemoryPressure(value map[string]any) (*ComputeEvents
 func (v ComputeEventsGuestMemoryPressure) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestMemoryPressure
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.memoryPressure"
+		v.Type = "computer.socialweb.compute.events.guest.memoryPressure"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -667,12 +667,12 @@ type ComputeEventsGuestOomKill struct {
 }
 
 func (ComputeEventsGuestOomKill) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.oomKill"
+	return "computer.socialweb.compute.events.guest.oomKill"
 }
 
 func ParseComputeEventsGuestOomKill(value map[string]any) (*ComputeEventsGuestOomKill, error) {
 	var out ComputeEventsGuestOomKill
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.oomKill", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.oomKill", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -681,7 +681,7 @@ func ParseComputeEventsGuestOomKill(value map[string]any) (*ComputeEventsGuestOo
 func (v ComputeEventsGuestOomKill) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestOomKill
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.oomKill"
+		v.Type = "computer.socialweb.compute.events.guest.oomKill"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -711,12 +711,12 @@ type ComputeEventsGuestPublicKey struct {
 }
 
 func (ComputeEventsGuestPublicKey) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.publicKey"
+	return "computer.socialweb.compute.events.guest.publicKey"
 }
 
 func ParseComputeEventsGuestPublicKey(value map[string]any) (*ComputeEventsGuestPublicKey, error) {
 	var out ComputeEventsGuestPublicKey
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.publicKey", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.publicKey", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -725,7 +725,7 @@ func ParseComputeEventsGuestPublicKey(value map[string]any) (*ComputeEventsGuest
 func (v ComputeEventsGuestPublicKey) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestPublicKey
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.publicKey"
+		v.Type = "computer.socialweb.compute.events.guest.publicKey"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -752,12 +752,12 @@ type ComputeEventsGuestR2Release struct {
 }
 
 func (ComputeEventsGuestR2Release) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.r2Release"
+	return "computer.socialweb.compute.events.guest.r2Release"
 }
 
 func ParseComputeEventsGuestR2Release(value map[string]any) (*ComputeEventsGuestR2Release, error) {
 	var out ComputeEventsGuestR2Release
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.r2Release", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.r2Release", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -766,7 +766,7 @@ func ParseComputeEventsGuestR2Release(value map[string]any) (*ComputeEventsGuest
 func (v ComputeEventsGuestR2Release) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestR2Release
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.r2Release"
+		v.Type = "computer.socialweb.compute.events.guest.r2Release"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -795,12 +795,12 @@ type ComputeEventsGuestR2Released struct {
 }
 
 func (ComputeEventsGuestR2Released) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.r2Released"
+	return "computer.socialweb.compute.events.guest.r2Released"
 }
 
 func ParseComputeEventsGuestR2Released(value map[string]any) (*ComputeEventsGuestR2Released, error) {
 	var out ComputeEventsGuestR2Released
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.r2Released", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.r2Released", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -809,7 +809,7 @@ func ParseComputeEventsGuestR2Released(value map[string]any) (*ComputeEventsGues
 func (v ComputeEventsGuestR2Released) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestR2Released
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.r2Released"
+		v.Type = "computer.socialweb.compute.events.guest.r2Released"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -839,12 +839,12 @@ type ComputeEventsGuestR2Start struct {
 }
 
 func (ComputeEventsGuestR2Start) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.r2Start"
+	return "computer.socialweb.compute.events.guest.r2Start"
 }
 
 func ParseComputeEventsGuestR2Start(value map[string]any) (*ComputeEventsGuestR2Start, error) {
 	var out ComputeEventsGuestR2Start
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.r2Start", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.r2Start", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -853,7 +853,7 @@ func ParseComputeEventsGuestR2Start(value map[string]any) (*ComputeEventsGuestR2
 func (v ComputeEventsGuestR2Start) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestR2Start
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.r2Start"
+		v.Type = "computer.socialweb.compute.events.guest.r2Start"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -881,12 +881,12 @@ type ComputeEventsGuestRequesterDID struct {
 }
 
 func (ComputeEventsGuestRequesterDID) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.requesterDid"
+	return "computer.socialweb.compute.events.guest.requesterDid"
 }
 
 func ParseComputeEventsGuestRequesterDID(value map[string]any) (*ComputeEventsGuestRequesterDID, error) {
 	var out ComputeEventsGuestRequesterDID
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.requesterDid", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.requesterDid", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -895,7 +895,7 @@ func ParseComputeEventsGuestRequesterDID(value map[string]any) (*ComputeEventsGu
 func (v ComputeEventsGuestRequesterDID) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestRequesterDID
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.requesterDid"
+		v.Type = "computer.socialweb.compute.events.guest.requesterDid"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -923,12 +923,12 @@ type ComputeEventsGuestSecrets struct {
 }
 
 func (ComputeEventsGuestSecrets) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.secrets"
+	return "computer.socialweb.compute.events.guest.secrets"
 }
 
 func ParseComputeEventsGuestSecrets(value map[string]any) (*ComputeEventsGuestSecrets, error) {
 	var out ComputeEventsGuestSecrets
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.secrets", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.secrets", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -937,7 +937,7 @@ func ParseComputeEventsGuestSecrets(value map[string]any) (*ComputeEventsGuestSe
 func (v ComputeEventsGuestSecrets) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestSecrets
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.secrets"
+		v.Type = "computer.socialweb.compute.events.guest.secrets"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -966,12 +966,12 @@ type ComputeEventsGuestSecretsApplied struct {
 }
 
 func (ComputeEventsGuestSecretsApplied) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.secretsApplied"
+	return "computer.socialweb.compute.events.guest.secretsApplied"
 }
 
 func ParseComputeEventsGuestSecretsApplied(value map[string]any) (*ComputeEventsGuestSecretsApplied, error) {
 	var out ComputeEventsGuestSecretsApplied
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.secretsApplied", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.secretsApplied", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -980,7 +980,7 @@ func ParseComputeEventsGuestSecretsApplied(value map[string]any) (*ComputeEvents
 func (v ComputeEventsGuestSecretsApplied) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestSecretsApplied
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.secretsApplied"
+		v.Type = "computer.socialweb.compute.events.guest.secretsApplied"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1007,12 +1007,12 @@ type ComputeEventsGuestSecretsRequested struct {
 }
 
 func (ComputeEventsGuestSecretsRequested) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.secretsRequested"
+	return "computer.socialweb.compute.events.guest.secretsRequested"
 }
 
 func ParseComputeEventsGuestSecretsRequested(value map[string]any) (*ComputeEventsGuestSecretsRequested, error) {
 	var out ComputeEventsGuestSecretsRequested
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.secretsRequested", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.secretsRequested", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1021,7 +1021,7 @@ func ParseComputeEventsGuestSecretsRequested(value map[string]any) (*ComputeEven
 func (v ComputeEventsGuestSecretsRequested) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestSecretsRequested
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.secretsRequested"
+		v.Type = "computer.socialweb.compute.events.guest.secretsRequested"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1048,12 +1048,12 @@ type ComputeEventsGuestSecretsUpdated struct {
 }
 
 func (ComputeEventsGuestSecretsUpdated) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.secretsUpdated"
+	return "computer.socialweb.compute.events.guest.secretsUpdated"
 }
 
 func ParseComputeEventsGuestSecretsUpdated(value map[string]any) (*ComputeEventsGuestSecretsUpdated, error) {
 	var out ComputeEventsGuestSecretsUpdated
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.secretsUpdated", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.secretsUpdated", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1062,7 +1062,7 @@ func ParseComputeEventsGuestSecretsUpdated(value map[string]any) (*ComputeEvents
 func (v ComputeEventsGuestSecretsUpdated) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestSecretsUpdated
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.secretsUpdated"
+		v.Type = "computer.socialweb.compute.events.guest.secretsUpdated"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1092,12 +1092,12 @@ type ComputeEventsGuestSignalWebRTC struct {
 }
 
 func (ComputeEventsGuestSignalWebRTC) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.guest.signalWebRTC"
+	return "computer.socialweb.compute.events.guest.signalWebRTC"
 }
 
 func ParseComputeEventsGuestSignalWebRTC(value map[string]any) (*ComputeEventsGuestSignalWebRTC, error) {
 	var out ComputeEventsGuestSignalWebRTC
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.guest.signalWebRTC", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.guest.signalWebRTC", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1106,7 +1106,7 @@ func ParseComputeEventsGuestSignalWebRTC(value map[string]any) (*ComputeEventsGu
 func (v ComputeEventsGuestSignalWebRTC) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsGuestSignalWebRTC
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.guest.signalWebRTC"
+		v.Type = "computer.socialweb.compute.events.guest.signalWebRTC"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1134,12 +1134,12 @@ type ComputeEventsVMDelete struct {
 }
 
 func (ComputeEventsVMDelete) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.delete"
+	return "computer.socialweb.compute.events.vm.delete"
 }
 
 func ParseComputeEventsVMDelete(value map[string]any) (*ComputeEventsVMDelete, error) {
 	var out ComputeEventsVMDelete
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.delete", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.delete", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1148,7 +1148,7 @@ func ParseComputeEventsVMDelete(value map[string]any) (*ComputeEventsVMDelete, e
 func (v ComputeEventsVMDelete) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMDelete
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.delete"
+		v.Type = "computer.socialweb.compute.events.vm.delete"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1177,12 +1177,12 @@ type ComputeEventsVMHostKeys struct {
 }
 
 func (ComputeEventsVMHostKeys) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.hostKeys"
+	return "computer.socialweb.compute.events.vm.hostKeys"
 }
 
 func ParseComputeEventsVMHostKeys(value map[string]any) (*ComputeEventsVMHostKeys, error) {
 	var out ComputeEventsVMHostKeys
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.hostKeys", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.hostKeys", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1191,7 +1191,7 @@ func ParseComputeEventsVMHostKeys(value map[string]any) (*ComputeEventsVMHostKey
 func (v ComputeEventsVMHostKeys) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMHostKeys
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.hostKeys"
+		v.Type = "computer.socialweb.compute.events.vm.hostKeys"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1222,12 +1222,12 @@ type ComputeEventsVMMemoryPressure struct {
 }
 
 func (ComputeEventsVMMemoryPressure) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.memoryPressure"
+	return "computer.socialweb.compute.events.vm.memoryPressure"
 }
 
 func ParseComputeEventsVMMemoryPressure(value map[string]any) (*ComputeEventsVMMemoryPressure, error) {
 	var out ComputeEventsVMMemoryPressure
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.memoryPressure", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.memoryPressure", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1236,7 +1236,7 @@ func ParseComputeEventsVMMemoryPressure(value map[string]any) (*ComputeEventsVMM
 func (v ComputeEventsVMMemoryPressure) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMMemoryPressure
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.memoryPressure"
+		v.Type = "computer.socialweb.compute.events.vm.memoryPressure"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1266,12 +1266,12 @@ type ComputeEventsVMOnNetwork struct {
 }
 
 func (ComputeEventsVMOnNetwork) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.onNetwork"
+	return "computer.socialweb.compute.events.vm.onNetwork"
 }
 
 func ParseComputeEventsVMOnNetwork(value map[string]any) (*ComputeEventsVMOnNetwork, error) {
 	var out ComputeEventsVMOnNetwork
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.onNetwork", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.onNetwork", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1280,7 +1280,7 @@ func ParseComputeEventsVMOnNetwork(value map[string]any) (*ComputeEventsVMOnNetw
 func (v ComputeEventsVMOnNetwork) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMOnNetwork
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.onNetwork"
+		v.Type = "computer.socialweb.compute.events.vm.onNetwork"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1311,12 +1311,12 @@ type ComputeEventsVMOomKilled struct {
 }
 
 func (ComputeEventsVMOomKilled) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.oomKilled"
+	return "computer.socialweb.compute.events.vm.oomKilled"
 }
 
 func ParseComputeEventsVMOomKilled(value map[string]any) (*ComputeEventsVMOomKilled, error) {
 	var out ComputeEventsVMOomKilled
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.oomKilled", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.oomKilled", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1325,7 +1325,7 @@ func ParseComputeEventsVMOomKilled(value map[string]any) (*ComputeEventsVMOomKil
 func (v ComputeEventsVMOomKilled) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMOomKilled
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.oomKilled"
+		v.Type = "computer.socialweb.compute.events.vm.oomKilled"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1352,12 +1352,12 @@ type ComputeEventsVMRegisterIdentity struct {
 }
 
 func (ComputeEventsVMRegisterIdentity) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.registerIdentity"
+	return "computer.socialweb.compute.events.vm.registerIdentity"
 }
 
 func ParseComputeEventsVMRegisterIdentity(value map[string]any) (*ComputeEventsVMRegisterIdentity, error) {
 	var out ComputeEventsVMRegisterIdentity
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.registerIdentity", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.registerIdentity", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1366,7 +1366,7 @@ func ParseComputeEventsVMRegisterIdentity(value map[string]any) (*ComputeEventsV
 func (v ComputeEventsVMRegisterIdentity) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMRegisterIdentity
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.registerIdentity"
+		v.Type = "computer.socialweb.compute.events.vm.registerIdentity"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1397,12 +1397,12 @@ type ComputeEventsVMSandbox struct {
 }
 
 func (ComputeEventsVMSandbox) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.sandbox"
+	return "computer.socialweb.compute.events.vm.sandbox"
 }
 
 func ParseComputeEventsVMSandbox(value map[string]any) (*ComputeEventsVMSandbox, error) {
 	var out ComputeEventsVMSandbox
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.sandbox", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.sandbox", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1411,7 +1411,7 @@ func ParseComputeEventsVMSandbox(value map[string]any) (*ComputeEventsVMSandbox,
 func (v ComputeEventsVMSandbox) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMSandbox
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.sandbox"
+		v.Type = "computer.socialweb.compute.events.vm.sandbox"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1439,12 +1439,12 @@ type ComputeEventsVMStarted struct {
 }
 
 func (ComputeEventsVMStarted) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.started"
+	return "computer.socialweb.compute.events.vm.started"
 }
 
 func ParseComputeEventsVMStarted(value map[string]any) (*ComputeEventsVMStarted, error) {
 	var out ComputeEventsVMStarted
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.started", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.started", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1453,7 +1453,7 @@ func ParseComputeEventsVMStarted(value map[string]any) (*ComputeEventsVMStarted,
 func (v ComputeEventsVMStarted) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMStarted
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.started"
+		v.Type = "computer.socialweb.compute.events.vm.started"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1484,12 +1484,12 @@ type ComputeEventsVMTerminated struct {
 }
 
 func (ComputeEventsVMTerminated) NSID() string {
-	return "com.publicdomainrelay.temp.compute.events.vm.terminated"
+	return "computer.socialweb.compute.events.vm.terminated"
 }
 
 func ParseComputeEventsVMTerminated(value map[string]any) (*ComputeEventsVMTerminated, error) {
 	var out ComputeEventsVMTerminated
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.events.vm.terminated", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.events.vm.terminated", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1498,7 +1498,7 @@ func ParseComputeEventsVMTerminated(value map[string]any) (*ComputeEventsVMTermi
 func (v ComputeEventsVMTerminated) MarshalJSON() ([]byte, error) {
 	type plain ComputeEventsVMTerminated
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.events.vm.terminated"
+		v.Type = "computer.socialweb.compute.events.vm.terminated"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1563,12 +1563,12 @@ type ComputeVM struct {
 }
 
 func (ComputeVM) NSID() string {
-	return "com.publicdomainrelay.temp.compute.vm"
+	return "computer.socialweb.compute.vm"
 }
 
 func ParseComputeVM(value map[string]any) (*ComputeVM, error) {
 	var out ComputeVM
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.compute.vm", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.compute.vm", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1577,7 +1577,7 @@ func ParseComputeVM(value map[string]any) (*ComputeVM, error) {
 func (v ComputeVM) MarshalJSON() ([]byte, error) {
 	type plain ComputeVM
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.compute.vm"
+		v.Type = "computer.socialweb.compute.vm"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1681,12 +1681,12 @@ type Event struct {
 }
 
 func (Event) NSID() string {
-	return "com.publicdomainrelay.temp.market.event"
+	return "computer.socialweb.market.event"
 }
 
 func ParseEvent(value map[string]any) (*Event, error) {
 	var out Event
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.event", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.event", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1695,7 +1695,7 @@ func ParseEvent(value map[string]any) (*Event, error) {
 func (v Event) MarshalJSON() ([]byte, error) {
 	type plain Event
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.event"
+		v.Type = "computer.socialweb.market.event"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1722,12 +1722,12 @@ type Heartbeat struct {
 }
 
 func (Heartbeat) NSID() string {
-	return "com.publicdomainrelay.temp.market.heartbeat"
+	return "computer.socialweb.market.heartbeat"
 }
 
 func ParseHeartbeat(value map[string]any) (*Heartbeat, error) {
 	var out Heartbeat
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.heartbeat", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.heartbeat", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1736,7 +1736,7 @@ func ParseHeartbeat(value map[string]any) (*Heartbeat, error) {
 func (v Heartbeat) MarshalJSON() ([]byte, error) {
 	type plain Heartbeat
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.heartbeat"
+		v.Type = "computer.socialweb.market.heartbeat"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1796,12 +1796,12 @@ type IngressWebRTC struct {
 }
 
 func (IngressWebRTC) NSID() string {
-	return "com.publicdomainrelay.temp.ingress.webRTC"
+	return "computer.socialweb.ingress.webRTC"
 }
 
 func ParseIngressWebRTC(value map[string]any) (*IngressWebRTC, error) {
 	var out IngressWebRTC
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.ingress.webRTC", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.ingress.webRTC", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1810,7 +1810,7 @@ func ParseIngressWebRTC(value map[string]any) (*IngressWebRTC, error) {
 func (v IngressWebRTC) MarshalJSON() ([]byte, error) {
 	type plain IngressWebRTC
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.ingress.webRTC"
+		v.Type = "computer.socialweb.ingress.webRTC"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1845,12 +1845,12 @@ type Offering struct {
 }
 
 func (Offering) NSID() string {
-	return "com.publicdomainrelay.temp.market.offering"
+	return "computer.socialweb.market.offering"
 }
 
 func ParseOffering(value map[string]any) (*Offering, error) {
 	var out Offering
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.offering", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.offering", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1859,7 +1859,7 @@ func ParseOffering(value map[string]any) (*Offering, error) {
 func (v Offering) MarshalJSON() ([]byte, error) {
 	type plain Offering
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.offering"
+		v.Type = "computer.socialweb.market.offering"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1891,12 +1891,12 @@ type RFP struct {
 }
 
 func (RFP) NSID() string {
-	return "com.publicdomainrelay.temp.market.rfp"
+	return "computer.socialweb.market.rfp"
 }
 
 func ParseRFP(value map[string]any) (*RFP, error) {
 	var out RFP
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.rfp", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.rfp", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1905,7 +1905,7 @@ func ParseRFP(value map[string]any) (*RFP, error) {
 func (v RFP) MarshalJSON() ([]byte, error) {
 	type plain RFP
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.rfp"
+		v.Type = "computer.socialweb.market.rfp"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1939,12 +1939,12 @@ type Receipt struct {
 }
 
 func (Receipt) NSID() string {
-	return "com.publicdomainrelay.temp.market.receipt"
+	return "computer.socialweb.market.receipt"
 }
 
 func ParseReceipt(value map[string]any) (*Receipt, error) {
 	var out Receipt
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.receipt", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.receipt", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1953,7 +1953,7 @@ func ParseReceipt(value map[string]any) (*Receipt, error) {
 func (v Receipt) MarshalJSON() ([]byte, error) {
 	type plain Receipt
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.receipt"
+		v.Type = "computer.socialweb.market.receipt"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -1982,12 +1982,12 @@ type ReceiptsFree struct {
 }
 
 func (ReceiptsFree) NSID() string {
-	return "com.publicdomainrelay.temp.market.receipts.free"
+	return "computer.socialweb.market.receipts.free"
 }
 
 func ParseReceiptsFree(value map[string]any) (*ReceiptsFree, error) {
 	var out ReceiptsFree
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.receipts.free", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.receipts.free", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -1996,7 +1996,7 @@ func ParseReceiptsFree(value map[string]any) (*ReceiptsFree, error) {
 func (v ReceiptsFree) MarshalJSON() ([]byte, error) {
 	type plain ReceiptsFree
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.receipts.free"
+		v.Type = "computer.socialweb.market.receipts.free"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -2025,12 +2025,12 @@ type ReceiptsX402 struct {
 }
 
 func (ReceiptsX402) NSID() string {
-	return "com.publicdomainrelay.temp.market.receipts.x402"
+	return "computer.socialweb.market.receipts.x402"
 }
 
 func ParseReceiptsX402(value map[string]any) (*ReceiptsX402, error) {
 	var out ReceiptsX402
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.receipts.x402", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.receipts.x402", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -2039,7 +2039,7 @@ func ParseReceiptsX402(value map[string]any) (*ReceiptsX402, error) {
 func (v ReceiptsX402) MarshalJSON() ([]byte, error) {
 	type plain ReceiptsX402
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.receipts.x402"
+		v.Type = "computer.socialweb.market.receipts.x402"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }
@@ -2066,12 +2066,12 @@ type Relays struct {
 }
 
 func (Relays) NSID() string {
-	return "com.publicdomainrelay.temp.market.relays"
+	return "computer.socialweb.market.relays"
 }
 
 func ParseRelays(value map[string]any) (*Relays, error) {
 	var out Relays
-	if err := decodeRecord(value, "com.publicdomainrelay.temp.market.relays", &out); err != nil {
+	if err := decodeRecord(value, "computer.socialweb.market.relays", &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
@@ -2080,7 +2080,7 @@ func ParseRelays(value map[string]any) (*Relays, error) {
 func (v Relays) MarshalJSON() ([]byte, error) {
 	type plain Relays
 	if v.Type == "" {
-		v.Type = "com.publicdomainrelay.temp.market.relays"
+		v.Type = "computer.socialweb.market.relays"
 	}
 	return marshalOpen(plain(v), v.Extra, v.absent)
 }

@@ -8,7 +8,7 @@ set -euo pipefail
 #   ./scripts/deploy-pds2.sh
 #
 # Why a second PDS at all: the k8s door's node contracts are written into the
-# market's own collections (com.publicdomainrelay.temp.*). A public PDS refuses
+# market's own collections (computer.socialweb.*). A public PDS refuses
 # records in a collection it does not know, so the identity that drives the door
 # has to live on a PDS we run. This script produces that identity.
 #
@@ -65,7 +65,7 @@ STATE_DIR="/var/lib/pds2"
 DENO="/usr/local/bin/deno"
 PLC_DIRECTORY_URL="https://plc.directory"
 BIND="127.0.0.1"
-PROBE_COLLECTION="com.publicdomainrelay.temp.badgeBlueKeys"
+PROBE_COLLECTION="computer.socialweb.badgeBlueKeys"
 CADDY_SITES_DIR="/etc/caddy/sites"
 CADDYFILE="/etc/caddy/Caddyfile"
 

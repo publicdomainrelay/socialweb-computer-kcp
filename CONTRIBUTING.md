@@ -182,7 +182,7 @@ sudo "$B" install bidder --handle <handle>
 A fresh install creates a new DID. Association is the ident.link pair + grant
 ([docs/design/ident-link-associations.md](docs/design/ident-link-associations.md)): the bidder adds
 `https://ident.link/agent-of/<operator DID>` to its DID doc, and the operator's repo holds
-`com.publicdomainrelay.temp.market.association/<bidder DID>` and `link.ident.endorsement/<bidder DID>`.
+`computer.socialweb.market.association/<bidder DID>` and `link.ident.endorsement/<bidder DID>`.
 The identity controller walks the bidder DID and writes the operator DID into
 `MarketIdentity.status.associations`; no manual patch is needed. The helper writes the grant, then
 the endorsement; it reads the handle and password from a mode-0600 credentials file and prints neither.
@@ -600,7 +600,7 @@ PDS=$(curl -fsS "https://plc.directory/$DID" | jq -r '.service[] | select(.id ==
 HOST=${PDS#https://}; HOST=${HOST%%/*}
 echo "$DID $PDS $HOST"
 curl -fsS "$PDS/.well-known/did.json" | jq '{id, service}'
-curl -fsS "$PDS/xrpc/com.atproto.repo.listRecords?repo=$DID&collection=com.publicdomainrelay.temp.badgeBlueKeys" | jq '.records | length'
+curl -fsS "$PDS/xrpc/com.atproto.repo.listRecords?repo=$DID&collection=computer.socialweb.badgeBlueKeys" | jq '.records | length'
 curl -fsS -X POST "$PDS/xrpc/com.atproto.sync.requestCrawl" -H 'Content-Type: application/json' \
   -d "{\"hostname\":\"$HOST\"}" -o /dev/null -w '%{http_code}\n'
 ```
@@ -889,9 +889,9 @@ A bidder can offer a compute kind that is not a virtual machine: `computeKind: d
 report its output, instead of booting a firecracker guest. Nothing about that needs KVM, a guest image
 or a VM runtime, so this is the bidder a macOS or WSL2 host can run.
 
-The pieces: `kind` on `com.publicdomainrelay.temp.compute.vm` (absent reads as `vm`), `computeKind` on
+The pieces: `kind` on `computer.socialweb.compute.vm` (absent reads as `vm`), `computeKind` on
 the contract and the Bidder spec, the `DenoSandbox` backend kind on the ComputeVM, and the guest event
-`com.publicdomainrelay.temp.compute.events.vm.sandbox` (`exitCode`, `timedOut`, `stdout`, `stderr`).
+`computer.socialweb.compute.events.vm.sandbox` (`exitCode`, `timedOut`, `stdout`, `stderr`).
 The sandbox runs `deno run --no-remote --no-lock --deny-net --deny-run --deny-ffi` with read and
 write of its own work dir only, at most 2 minutes.
 

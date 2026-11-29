@@ -50,7 +50,7 @@ sudo scripts/host-nested-kvm.sh --apply
 
 `--bidder-operator-signin <your handle>` asks you to sign in once (the URL below). The bidder then adds
 `https://ident.link/agent-of/<your DID>` to its DID document and writes the grant
-`com.publicdomainrelay.temp.market.association` and `link.ident.endorsement` (rkey = the bidder DID) to your repo:
+`computer.socialweb.market.association` and `link.ident.endorsement` (rkey = the bidder DID) to your repo:
 [design/ident-link-associations.md](design/ident-link-associations.md). Until then it waits in `AwaitingApproval`.
 
 The bidder bids only for requesters you vouch for (`sh.tangled.graph.vouch`, rkey = their DID, in your repo):

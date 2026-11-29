@@ -11,9 +11,9 @@ import (
 )
 
 const (
-	PolicyGhaLiteNSID     = "computer.socialweb.temp.policy.ghalite"
-	PolicyTypescriptNSID  = "computer.socialweb.temp.policy.typescript"
-	PolicyDenoWorkerNSID  = "com.publicdomainrelay.temp.market.policies.denoWorker"
+	PolicyGhaLiteNSID     = "computer.socialweb.policy.ghalite"
+	PolicyTypescriptNSID  = "computer.socialweb.policy.typescript"
+	PolicyDenoWorkerNSID  = "computer.socialweb.market.policies.denoWorker"
 	SandboxDeniedPolicyID = "sandbox-denied"
 	ExpressionDenied      = "the policy expression was denied"
 	NetOnlyRefused        = "this evaluator runs gha-lite policies net-only and refuses"

@@ -6,7 +6,7 @@ use testkit::atirc::OwnerNode;
 use testkit::target::{check_private, expand};
 use testkit::*;
 
-const ASSOC: &str = "com.publicdomainrelay.temp.market.association";
+const ASSOC: &str = "computer.socialweb.market.association";
 const ENDORSE: &str = "link.ident.endorsement";
 const MIN: Duration = Duration::from_secs(60);
 

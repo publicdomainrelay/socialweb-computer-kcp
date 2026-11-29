@@ -106,8 +106,8 @@ Outer requester (alice) log:
 | --- | --- |
 | `requester_guest_requester_reported` / `requester_guest_requester` | R2 DID arrived via `guest.requesterDid` |
 | `requester_association_request_entry` | bundle entry `/etc/socialweb-computer/association-request.json` {principal, contract, nonce, rotationKey} |
-| `at://<R2>/com.publicdomainrelay.temp.market.associationRequest/<alice DID>` verified | principal == alice, contract == the accept, nonce (constant time) |
-| `requester_association_written subject=<R2 DID>` | grant `at://<alice>/com.publicdomainrelay.temp.market.association/<R2 DID>` {agent, contract, expiresAt, createdAt}, then `link.ident.endorsement/<R2 DID>` {agent}; its strongRef in the refFile (R2's `--association-ref`) |
+| `at://<R2>/computer.socialweb.market.associationRequest/<alice DID>` verified | principal == alice, contract == the accept, nonce (constant time) |
+| `requester_association_written subject=<R2 DID>` | grant `at://<alice>/computer.socialweb.market.association/<R2 DID>` {agent, contract, expiresAt, createdAt}, then `link.ident.endorsement/<R2 DID>` {agent}; its strongRef in the refFile (R2's `--association-ref`) |
 | `requester_atirc_minted` subhandle `r2-<accept rkey>.aliceoa.bsky.social` | child token into `/etc/socialweb-computer/r2-atirc.env` |
 | `requester_secrets_updated_sent` | `guest.secretsUpdated` delivered |
 | `requester_guest_requester_release` ... `r2Released` | cascade on outer release |
@@ -122,9 +122,9 @@ Check the pair + grant while R2 is Held (read only):
 ALICE=did:plc:lpfuqerea3deuoyrn7ojser4; R2=<R2 DID>   # `subject` of requester_association_written
 pds() { curl -s "https://plc.directory/$1" | jq -r '.service[] | select(.id=="#atproto_pds") | .serviceEndpoint'; }
 rec() { curl -s "$(pds "$1")/xrpc/com.atproto.repo.getRecord?repo=$1&collection=$2&rkey=$3" | jq -c '.value // .error'; }
-rec "$ALICE" com.publicdomainrelay.temp.market.association "$R2"        # {agent, contract, expiresAt, createdAt}
+rec "$ALICE" computer.socialweb.market.association "$R2"        # {agent, contract, expiresAt, createdAt}
 rec "$ALICE" link.ident.endorsement "$R2"                               # {agent}
-rec "$R2" com.publicdomainrelay.temp.market.associationRequest "$ALICE" # {principal, contract, nonce, createdAt}
+rec "$R2" computer.socialweb.market.associationRequest "$ALICE" # {principal, contract, nonce, createdAt}
 curl -s "https://plc.directory/$R2" | jq -c .alsoKnownAs                # at://<R2 handle>, https://ident.link/agent-of/$ALICE
 curl -s "https://plc.directory/$R2/data" | jq -c .rotationKeys          # [renter key, VM localPDS key]; an OAuth renter: [VM localPDS key]
 socialweb-computer internal association "$R2" | jq -c '{roots, expiresAt, errors}'   # roots [ALICE]
@@ -143,7 +143,7 @@ Timings (V1 rc125): R2 DID reported 17:15:48 -> Verified 17:15:52 -> hat-7 bid o
    `participant_request_crawl` relay `https://relay.mini-cloud-0002.chadig.com` ok true.
 3. From any host (helpers above, `M=<mesh1 DID>`): `rec "$R2" computer.socialweb.peer <R2 handle>` (`<label>-<rfp rkey>.<renter handle>`) and
    `rec "$M" computer.socialweb.peer mesh1.<R2 handle>` carry `iroh`, no `lease`;
-   `rec "$R2" com.publicdomainrelay.temp.market.association "$M"` (same contract + expiresAt as R2's grant) and
+   `rec "$R2" computer.socialweb.market.association "$M"` (same contract + expiresAt as R2's grant) and
    `rec "$R2" link.ident.endorsement "$M"`; `curl -s https://plc.directory/$M | jq -c .alsoKnownAs` is
    [`at://mesh1.<R2 handle>`, `https://ident.link/agent-of/<R2 DID>`], `/data` rotationKeys as R2's;
    `socialweb-computer internal association "$M"` exits 0, roots [owner DID], ancestors R2 (depth 1) and owner (depth 2).

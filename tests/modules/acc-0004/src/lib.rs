@@ -154,7 +154,7 @@ fn run_0004(run: Run<Value>) -> Result<Handle, String> {
                     let mut uris = out["uris"].as_array().cloned().unwrap_or_default();
                     for c in [
                         "link.ident.endorsement",
-                        "com.publicdomainrelay.temp.market.association",
+                        "computer.socialweb.market.association",
                     ] {
                         uris.push(json!(format!(
                             "at://{renter}/{c}/{}",

@@ -7,7 +7,7 @@ use std::time::Duration;
 use testkit::bidder::BidderKcp;
 use testkit::*;
 
-const ASSOC: &str = "com.publicdomainrelay.temp.market.association";
+const ASSOC: &str = "computer.socialweb.market.association";
 const ENDORSE: &str = "link.ident.endorsement";
 const MIN: Duration = Duration::from_secs(60);
 const ACCOUNT: &str = "alice";
@@ -52,7 +52,7 @@ async fn a_r2_nested_vm_cascade() {
         let grant = ctx.at.record_of(&renter, ASSOC, &r2).await?.context("renter grant")?;
         ensure!(grant["agent"] == r2.as_str() && grant["contract"].is_string() && grant["expiresAt"].is_string(), "grant {grant}");
         ensure!(ctx.at.record_of(&renter, ENDORSE, &r2).await?.context("renter endorsement")?["agent"] == r2.as_str());
-        let req = ctx.at.record_of(&r2, "com.publicdomainrelay.temp.market.associationRequest", &renter).await?.context("R2 associationRequest")?;
+        let req = ctx.at.record_of(&r2, "computer.socialweb.market.associationRequest", &renter).await?.context("R2 associationRequest")?;
         ensure!(req["principal"] == renter.as_str() && req["contract"] == grant["contract"], "associationRequest {req}");
         ensure!(ctx.at.also_known_as(&r2).await?.contains(&format!("https://ident.link/agent-of/{renter}")));
         let walk = ctx.walk(&r2).await;

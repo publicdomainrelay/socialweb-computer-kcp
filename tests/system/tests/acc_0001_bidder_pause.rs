@@ -8,8 +8,8 @@ use testkit::bidder::BidderKcp;
 use testkit::*;
 
 const MIN: Duration = Duration::from_secs(60);
-const HEARTBEAT: &str = "com.publicdomainrelay.temp.market.heartbeat";
-const OFFERING: &str = "com.publicdomainrelay.temp.market.offering";
+const HEARTBEAT: &str = "computer.socialweb.market.heartbeat";
+const OFFERING: &str = "computer.socialweb.market.offering";
 
 async fn heartbeat(ctx: &Ctx, did: &str) -> Result<String> {
     Ok(ctx
@@ -203,7 +203,7 @@ async fn s2_oauth_qr_bidder() {
             ctx.defer("remove the temporary bidder", async move {
                 let _ = ctx2.root(&host2, &format!("{s2}/bin/current/socialweb-computer uninstall bidder --account {acct} --purge; userdel {acct}"), None).await;
                 let sess = ctx2.at.session(ctx2.target.account("bob")?).await?;
-                for (c, k) in [("com.publicdomainrelay.temp.market.offering", "self"), ("com.publicdomainrelay.temp.market.heartbeat", "self"), ("computer.socialweb.ingress.listen", "market")] {
+                for (c, k) in [("computer.socialweb.market.offering", "self"), ("computer.socialweb.market.heartbeat", "self"), ("computer.socialweb.ingress.listen", "market")] {
                     ctx2.at.delete_record(&sess, c, k).await?;
                 }
                 Ok(())
@@ -253,7 +253,7 @@ async fn s2_oauth_qr_bidder() {
             ctx.reading("event_source", "not applied: the target names no gateway kcp");
         }
         let did = k.get("MarketBidder", "app").await?.context("app")?["status"]["did"].as_str().unwrap_or_default().to_string();
-        let off = eventually("the offering", 3 * MIN, Duration::from_secs(5), || async { ctx.at.record_of(&did, "com.publicdomainrelay.temp.market.offering", "self").await }).await?;
+        let off = eventually("the offering", 3 * MIN, Duration::from_secs(5), || async { ctx.at.record_of(&did, "computer.socialweb.market.offering", "self").await }).await?;
         let kinds: Vec<_> = off["endpoints"].as_array().into_iter().flatten().filter_map(|e| e["kind"].as_str().map(String::from)).collect();
         ensure!(off.get("endpointUrl").is_none() && kinds.iter().all(|k| k == "iroh" || k == "webrtc") && !kinds.is_empty(), "offering {off}");
         ctx.reading("offering_endpoints", kinds);

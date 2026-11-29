@@ -32,7 +32,7 @@ pub fn s2(run: Run<Value>) -> Result<Handle, String> {
                 "kubeconfig" => h.call(root("kc", format!("K=$(ls -t {st}/handles/*/kcp/front.json 2>/dev/null | head -1 | sed s,front.json,admin.kubeconfig,); [ -n \"$K\" ] && cat \"$K\" || true"))),
                 "qr" => h.call(kube("mi", "get", c, sw("MarketIdentity", "bidder"))),
                 "ready" => h.call(kube("mb", "get", c, sw("MarketBidder", "app"))),
-                "offering" => h.call(get_record("off", &format!("at://{did}/com.publicdomainrelay.temp.market.offering/self"))),
+                "offering" => h.call(get_record("off", &format!("at://{did}/computer.socialweb.market.offering/self"))),
                 _ => h,
             };
         }
@@ -128,7 +128,7 @@ pub fn s2(run: Run<Value>) -> Result<Handle, String> {
                 }
                 "remove" => {
                     s.st["fan"] = json!(3);
-                    for (k, (col, rk)) in [("com.publicdomainrelay.temp.market.offering", "self"), ("com.publicdomainrelay.temp.market.heartbeat", "self"), ("computer.socialweb.ingress.listen", "market")].iter().enumerate() {
+                    for (k, (col, rk)) in [("computer.socialweb.market.offering", "self"), ("computer.socialweb.market.heartbeat", "self"), ("computer.socialweb.ingress.listen", "market")].iter().enumerate() {
                         h = h.call(Call::new(format!("del-{k}"), "com.atproto.repo.deleteRecord").input(json!({ "repo": did, "collection": col, "rkey": rk })));
                     }
                 }

@@ -1,4 +1,4 @@
-//! The gateway's cluster XRPC (com.publicdomainrelay.temp.cluster.*), called with the account's service auth.
+//! The gateway's cluster XRPC (computer.socialweb.cluster.*), called with the account's service auth.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 
 use crate::{Ctx, eventually};
 
-const N: &str = "com.publicdomainrelay.temp.cluster";
+const N: &str = "computer.socialweb.cluster";
 
 pub struct Gateway {
     ctx: Arc<Ctx>,

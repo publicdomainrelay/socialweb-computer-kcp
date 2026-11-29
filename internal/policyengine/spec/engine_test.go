@@ -77,7 +77,7 @@ func TestWorkPolicies(t *testing.T) {
 		h := policytest.New(t)
 		uri := policytest.URI(policytest.Requester, market.RFPNSID, "rfp-cpus")
 		cid := h.World.Put(uri, map[string]any{"$type": market.RFPNSID, "payload": map[string]any{
-			"uri": policytest.URI(policytest.Requester, "computer.socialweb.temp.compute.vm", "vm-8"), "cid": "bafyreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy"}})
+			"uri": policytest.URI(policytest.Requester, "computer.socialweb.compute.vm", "vm-8"), "cid": "bafyreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy"}})
 		rfp := policytest.Ref{URI: uri, CID: cid}
 		got := evaluate(t, h, "under-4-cpus", bidderSide, full, policytest.Bidder, policytest.Requester, &rfp)
 		actionRan(t, got.mustRun(t, "under-4-cpus"), "under-4-cpus", false)
@@ -155,11 +155,11 @@ func TestRecordTypesFailClosed(t *testing.T) {
 		{"gha-lite-record-runs", policytest.PolicyGhaLiteNSID, func() map[string]any {
 			return map[string]any{"$type": policytest.PolicyGhaLiteNSID, "name": "literal-allow", "workflow": policytest.WorkflowFixture("literal-allow")}
 		}, true, ""},
-		{"typescript-record-denies", "computer.socialweb.temp.policy.typescript", func() map[string]any { return policytest.RecordFixture("typescript") },
+		{"typescript-record-denies", "computer.socialweb.policy.typescript", func() map[string]any { return policytest.RecordFixture("typescript") },
 			false, "typescript policy records are disabled"},
-		{"denoworker-record-denies", "com.publicdomainrelay.temp.market.policies.denoWorker", func() map[string]any { return policytest.RecordFixture("denoworker") },
+		{"denoworker-record-denies", "computer.socialweb.market.policies.denoWorker", func() map[string]any { return policytest.RecordFixture("denoworker") },
 			false, "denoWorker policy records are disabled"},
-		{"unknown-record-type-denies", "computer.socialweb.temp.policy.wasm", func() map[string]any { return policytest.RecordFixture("unknown-type") },
+		{"unknown-record-type-denies", "computer.socialweb.policy.wasm", func() map[string]any { return policytest.RecordFixture("unknown-type") },
 			false, "unknown policy record type"},
 	} {
 		t.Run("always-run/engine/record/"+tc.name, func(t *testing.T) {

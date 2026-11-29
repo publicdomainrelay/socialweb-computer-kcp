@@ -6,4 +6,4 @@ spec:
   contractRef:
     name: einfra-quickstart-agent-agent1
   direction: outbound
-  nsid: com.publicdomainrelay.temp.compute.events.guest.agentStart
+  nsid: computer.socialweb.compute.events.guest.agentStart

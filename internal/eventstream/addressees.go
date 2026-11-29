@@ -20,7 +20,7 @@ const (
 
 	closedLogEvery = 100
 
-	temporaryNSIDPrefix = "com.publicdomainrelay.temp."
+	temporaryNSIDPrefix = "computer.socialweb."
 
 	chasedReceiptsCap = 1024
 )

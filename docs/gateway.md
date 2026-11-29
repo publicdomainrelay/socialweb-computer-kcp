@@ -45,7 +45,7 @@ CLI, with a `goat account login` session:
 ```sh
 GW=https://k8s.socialweb.computer
 AUD=did:web:k8s.socialweb.computer
-N=com.publicdomainrelay.temp.cluster
+N=computer.socialweb.cluster
 CL=my-cluster
 xrpc() {
   verb=$1

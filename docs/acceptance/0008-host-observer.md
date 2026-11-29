@@ -85,7 +85,7 @@ hat-9, bob CLI VM, rollout 5 (2026-11-10): accept 15:14:10.38 -> prepared 1.27 s
 The record URI is what matters; the cid is what a counterparty must cite.
 
 1. Take the rkey from the journal (`termination-payload-<hash>`) and `com.atproto.repo.getRecord` it on the bidder PDS
-   (repo = bidder DID, collection `com.publicdomainrelay.temp.compute.events.vm.terminated`). One getRecord, no scan
+   (repo = bidder DID, collection `computer.socialweb.compute.events.vm.terminated`). One getRecord, no scan
 2. If the journal line is gone, compute the rkey. It is `market.EventRKeys(market.TerminationKey(<receipt uri>))`:
    `termination-payload-` and the first 32 hex chars of sha256 of `terminated:<receipt uri>`. Take the receipt uri
    from the bidder journal line of the termination StateSync. Then do the one getRecord of step 1. Never list records

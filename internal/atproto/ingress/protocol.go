@@ -19,7 +19,7 @@ const (
 	AliasResultType  = "com.fedproxy.temp.xrpc.alias#result"
 	TunnelNSID       = "com.fedproxy.temp.xrpc.tunnel"
 	RegistrationType = "com.fedproxy.temp.xrpc.registration"
-	KeepalivePath    = "/xrpc/com.publicdomainrelay.temp.keepalive.ping"
+	KeepalivePath    = "/xrpc/computer.socialweb.keepalive.ping"
 	HealthPath       = "/xrpc/_health"
 	DefaultServiceID = "xrpc_relay"
 

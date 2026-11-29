@@ -19,5 +19,5 @@ spec:
   capabilities:
     - name: repo.write
       scope:
-        - com.publicdomainrelay.temp.market.association
+        - computer.socialweb.market.association
         - link.ident.endorsement

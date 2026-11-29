@@ -302,7 +302,7 @@ requirements:
       - ts/hono-compute-provider/lib/oidc-issuer-hono/mod.ts:460-465
       - ts/atproto-market/lib/common/cloud-init-common/mod.ts:362-490
     behaviour: >-
-      The bid config record (com.publicdomainrelay.temp.compute.config.wif.simple) carries accept_path,
+      The bid config record (computer.socialweb.compute.config.wif.simple) carries accept_path,
       issuer_uri, to_issue exchange-firecracker-oidc, actx (last segment of the bidder DID), and under
       SECRETS_PREFIX /root/secrets/digitalocean.com/serviceaccount: actx_path team_uuid, token_path token,
       url_path base_url; url_route /v1/oidc/issue; subject actx:{actx}:plc:{did-plc-key}:role:{role}.

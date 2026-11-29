@@ -1,7 +1,7 @@
 # identity: signatures, key claims, associations, sign-in
 
 - who a repo DID is, which key signs for it, and which operator it belongs to
-- lexicons: `lexicons/network/attested/`, `lexicons/com/publicdomainrelay/temp/badgeBlueKeys.json`; association rows in [lexicons-market.md](lexicons-market.md#marketassociation)
+- lexicons: `lexicons/network/attested/`, `lexicons/computer/socialweb/badgeBlueKeys.json`; association rows in [lexicons-market.md](lexicons-market.md#marketassociation)
 - rule (plan 0036): the authority is always the repo in the record's at-uri, never a record field or an issuer claim
 - index: [README.md](README.md). sequence steps: [S0](README.md#step-s0), [S1](README.md#step-s1), [S5](README.md#step-s5), [S9](README.md#step-s9)
 
@@ -12,10 +12,10 @@
 | `network.attested.signature` | object (and `#signatures` array) | - | inline on every market and compute event record |
 | `network.attested.proof` | record, key `tid` | - | defined, not written |
 | `network.attested.verify` | query | - | defined, not served or called |
-| `com.publicdomainrelay.temp.badgeBlueKeys` | record, key `any` | see [below](#badgebluekeys) | signer key binding, ssh key claim |
+| `computer.socialweb.badgeBlueKeys` | record, key `any` | see [below](#badgebluekeys) | signer key binding, ssh key claim |
 | `link.ident.endorsement` | record, key `any` (ident.link `74d22dc`, vendored) | the agent DID | principal confirms an agent, [below](#associations-identlink) |
-| `com.publicdomainrelay.temp.market.association` | record | the agent DID | the grant, [below](#associations-identlink) |
-| `com.publicdomainrelay.temp.market.associationRequest` | record | [lexicons-market.md](lexicons-market.md#marketassociationrequest) | flow [below](#contract-scoped-association) |
+| `computer.socialweb.market.association` | record | the agent DID | the grant, [below](#associations-identlink) |
+| `computer.socialweb.market.associationRequest` | record | [lexicons-market.md](lexicons-market.md#marketassociationrequest) | flow [below](#contract-scoped-association) |
 
 ## network.attested
 
@@ -59,7 +59,7 @@ flowchart LR
 
 | field | value |
 |---|---|
-| NSID | `com.publicdomainrelay.temp.badgeBlueKeys` |
+| NSID | `computer.socialweb.badgeBlueKeys` |
 | type | record, key `any` |
 | key fields | `keyId` (the bound key), `challenge` (the repo DID it binds to), `service`, `nonce`, `name`, `createdAt` |
 | Go | `internal/atproto/market/badgeblue.go` |
@@ -138,7 +138,7 @@ One collection, two uses. Each has its own rkey and `service`.
 - apps without a public host (CLI requester, page, iOS, guest requester) still receive `submitBid`, `submitAccept`, `submitEvent` callbacks
 - IngressProxy (`internal/services/ingressproxy`) registers with `xrpc.fedproxy.com` (the Go ingress relay, `internal/atproto/ingress`) as a `did:key`
 - registration: `{key, nonce, signatures}` (`internal/atproto/ingress/protocol.go`); a service-auth `did:key` issuer is verified without a DID document (`internal/atproto/ingress/auth.go`); encoding in `internal/didkey`
-- the callback is named in `submitBid` / `submitAccept` / `submitEvent` (a `did#serviceId` or an HTTP URL); for a stream listener with no reachable HTTP service the `ingress` strongRefs point at `com.publicdomainrelay.temp.ingress.webRTC` listen records: [lexicons-market.md](lexicons-market.md)
+- the callback is named in `submitBid` / `submitAccept` / `submitEvent` (a `did#serviceId` or an HTTP URL); for a stream listener with no reachable HTTP service the `ingress` strongRefs point at `computer.socialweb.ingress.webRTC` listen records: [lexicons-market.md](lexicons-market.md)
 - a guest requester gets public ingress by default through the same relay (plan 0036)
 
 ## See Also

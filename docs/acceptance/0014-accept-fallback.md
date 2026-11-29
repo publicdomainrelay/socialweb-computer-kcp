@@ -102,7 +102,7 @@ $B dev down $N
 
 ## Expected observations
 
-- Each bidder's offering record `com.publicdomainrelay.temp.market.offering/self` carries `maxCpus` (the host's CPUs)
+- Each bidder's offering record `computer.socialweb.market.offering/self` carries `maxCpus` (the host's CPUs)
 - The refused rental's request log, in order: `requester_submit_accept_declined` (`status` 409, `body.error`
   `CapacityExceeded`, `body.message` "... running and reserved guests hold N of its M"), `requester_accept_declined_replace`
   (`bidder`), then `contract` Held with a receipt from another bidder; with no bid left, `requester_bids_exhausted_new_rfp`

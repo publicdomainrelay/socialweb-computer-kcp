@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	BadgeBlueKeysNSID = "com.publicdomainrelay.temp.badgeBlueKeys"
+	BadgeBlueKeysNSID = "computer.socialweb.badgeBlueKeys"
 
 	RequesterAssociateService = "requester_associate"
 

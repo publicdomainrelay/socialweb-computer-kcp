@@ -917,7 +917,7 @@ subsection above. The TypeScript provider that came before plan 0026 is gone.
   installs it, and iroh stays on every guest. Guest SSH host
   keys are guest-reported in `vm.hostKeys` and verified with `StrictHostKeyChecking=yes`.
 - **vm.terminated (user).** The bidder reports why and when a guest ended in a signed
-  `com.publicdomainrelay.temp.compute.events.vm.terminated` inside the existing market.event envelope
+  `computer.socialweb.compute.events.vm.terminated` inside the existing market.event envelope
   (5.6 s
   from guest poweroff to the requester's session end, measured live). The ComputeVM controller emits it
   from every Lost verdict and every release through a termination StateSync (`internal/computevm/termination.go`,
@@ -1174,7 +1174,7 @@ kind; the tables after them are the contract of each one.
 
 ### The XRPC surface
 
-How a user gets a kubeconfig. Seven procedures under `com.publicdomainrelay.temp.cluster.`:
+How a user gets a kubeconfig. Seven procedures under `computer.socialweb.cluster.`:
 
 ```
 createCluster       create the named cluster and record the intent to run it, in one call.
@@ -4170,11 +4170,11 @@ fail, rather than the code read against this document alone.
   --name <name> --guest-requester [--agent] [--hold]` and, with both, `run request agent <name>`) and
   `socialweb-r2-release.service` (oneshot, User=r2, releases every guest requester invocation that is not
   Released, 120 s each, 600 s in all). `run request r2 <name> [--r2-name <n>] [--agent] [--hold]` (or the
-  page) creates an outbound ContractEvent with NSID `com.publicdomainrelay.temp.compute.events.guest.r2Start`
+  page) creates an outbound ContractEvent with NSID `computer.socialweb.compute.events.guest.r2Start`
   and `spec.r2Start {name, agent, hold}`; the requester publishes it (`fromGuest` only), the bidder
   queues it, socialweb-guest-agent writes the env file (root:socialweb-r2 0640) and starts the unit.
   `run request --associate guest` adds `guestTools: [socialweb-computer]`. New requester scope token:
-  `repo:com.publicdomainrelay.temp.compute.events.guest.r2Start?action=create&action=update`. Open:
+  `repo:computer.socialweb.compute.events.guest.r2Start?action=create&action=update`. Open:
   the page's r2Start button (wasm), and a live run of the unit.
 - **Opened 2026-10-30 (plan 0036 A8): R2-CASCADE, a parent release releases the guest requester's
   contracts.** (1) The requester, releasing a fromGuest contract whose guest requester is Verified,
@@ -4514,7 +4514,7 @@ fail, rather than the code read against this document alone.
   plc.directory, so a claim also carries a nonce: random, single-use, kept in the application's OpenBao
   (`identity/<name>/claim`), shown only in the MarketIdentity status `pendingAction.url`
   (`<qrOrigin>/#bdr|plc=<DID>&n=<nonce>&s=<service>`, admin-only kcp status). The operator writes, from
-  any atproto client, one `com.publicdomainrelay.temp.badgeBlueKeys` record in its own repo:
+  any atproto client, one `computer.socialweb.badgeBlueKeys` record in its own repo:
   {keyId: the application's DID, challenge: the operator's DID, service: bidder_associate |
   requester_associate, nonce, createdAt}. The kind AtprotoRecordWatch (export marketidentities) is the
   mirror of AtprotoRecord: spec {repo, collection, match: [{fieldPath, value | valueFrom}], source:
@@ -7983,7 +7983,7 @@ postgres                     "initdb: error: cannot be run as root" -- fatal
 - **The door's verbs: createCluster, a chosen kubeconfig lifetime, the public front, and an owner
   who can act.** Four things stood between a real user and a usable cluster, and each was a gap
   between two parts that were individually finished. First, `createCluster`
-  (`com.publicdomainrelay.temp.cluster.createCluster`) did not exist, so the k8s door reached a live
+  (`computer.socialweb.cluster.createCluster`) did not exist, so the k8s door reached a live
   cluster only by calling `getKubeconfig` for a kubeconfig it would throw away and then
   `controlPlaneUp`, in that order, and had to know the order. It is now one verb: it walks
   `getKubeconfig`'s create-on-read path (`revocation.CreateOnRead` around `Store.Ensure`, so the deny
@@ -9938,7 +9938,7 @@ postgres                     "initdb: error: cannot be run as root" -- fatal
   `policy` (best within the window, confirmed by the RFP's attached policy) or `resumed`; the verdict of
   each recorded bid is `considered`, then `chosen` or `notChosen`. Reading (the run above):
   `kubectl get computecontract -o yaml` showed two bids, both `offer:
-  com.publicdomainrelay.temp.market.bids.free`, arrived at 18:18:31.347, the winner `chosen` and the
+  computer.socialweb.market.bids.free`, arrived at 18:18:31.347, the winner `chosen` and the
   other `notChosen`, and `chosen: {reason: firstFree, considered: 2}`.
 
 - **Policies attached to an RFP run in a net-only policy engine DenoPod, not in the bidder or the
@@ -10630,7 +10630,7 @@ postgres                     "initdb: error: cannot be run as root" -- fatal
 - **A bidder is online while its heartbeat is fresh; a requester drops every other discovered DID (plan
   0017 M1-STALE-BIDDER-RECORDS, 2026-10-18).** Before: an offering record stayed in the relay index after
   its bidder was gone, and the requester sent a submitRfp to every DID it found (prod: 448 per contract).
-  Now: the bidder (`market-bidder`) rewrites one record `com.publicdomainrelay.temp.market.heartbeat`
+  Now: the bidder (`market-bidder`) rewrites one record `computer.socialweb.market.heartbeat`
   (key `literal:self`, `{offering: at-uri of its offering, createdAt}`) in its own repo PDS (plan 0018)
   right after its offering is ensured and then every 60 s (write class `sweep`). `compute-request-xrpc`
   keeps, per DID, the heartbeat time and the time it was read, process-wide: a DID is fresh while
@@ -10934,7 +10934,7 @@ Readings on dev-final-1 (DigitalOcean c-48, rc13 and main), one market network w
 
 - M0-SHARED-PDS-DENOPOD. The bidder's DenoPod `pds` in `root:bidder-1:app` is Running with
   `status.listeners` tcp 127.0.0.1:<port> and relay https://did-key-<key>.relay.localhost. An
-  AtprotoRecord `probe-delete` (repo pds, collection computer.socialweb.temp.probe, rkey probe1) in
+  AtprotoRecord `probe-delete` (repo pds, collection computer.socialweb.probe, rkey probe1) in
   `root:bidder-1`: getRecord on the pds listener answered RecordNotFound before, the record with the
   object's status uri and cid once Applied, and RecordNotFound again after `kubectl delete`; the object
   was gone 4.6 s after the delete, and the pds logged `atproto_record_applied` and `atproto_record_deleted`.
@@ -10949,7 +10949,7 @@ Readings on dev-final-1 (DigitalOcean c-48, rc13 and main), one market network w
   vouch for each gateway operator (`operator-vouch-<gateway app>`), which the bidder core writes with the
   operator account it signs in as. The bidder logs the operator it reads from the association record:
   `operator resolved from the association record {did: <requester DID>, operatorDid: <alice's operator
-  account>, uri: at://<requester DID>/com.publicdomainrelay.temp.badgeBlueKeys/association}`, the scope
+  account>, uri: at://<requester DID>/computer.socialweb.badgeBlueKeys/association}`, the scope
   filter accepted, the bid won, and the tenant node was Ready 42 s after the pod was applied.
 - M3-RECORDS-BEFORE-PDS-STOPS. Read every 0.5 s with kubectl while dev down ran: the MarketBidder status
   "2 AtprotoRecord(s) leaving the repo before the pds DenoPod stops", the records gone in 1 to 6 s, then
@@ -11215,7 +11215,7 @@ to `exec.LookPath("deno")`. The integration hosts hat-7 and hat-9 were prepared 
     tunnel) and `webrtc`. `vm.onNetwork` gains `kind` (`iroh`, `https`, `webrtc`; absent reads iroh
     without a tag and https with one); a webrtc address is the guest agent's DTLS fingerprint
     `sha-256 <hex>`. `run request --tunnel <tag>:<port>[:<transport>]`.
-  - A guest namespace `com.publicdomainrelay.temp.compute.events.guest.*` in the unchanged market.event
+  - A guest namespace `computer.socialweb.compute.events.guest.*` in the unchanged market.event
     envelope: `guest.publicKey` {kind `age-x25519`, tag, key} and `guest.signalWebRTC` {kind
     `offer`|`answer`, tag, ciphertext}. A signal names no recipient (the user's decision): the offer's
     sealed plaintext is `{sdp, replyTo}`, the answer is sealed to `replyTo`, and each reader trial-opens
@@ -11287,7 +11287,7 @@ to `exec.LookPath("deno")`. The integration hosts hat-7 and hat-9 were prepared 
 - **Before.** A contract's `spec.secretsRef` bundle reached the guest one way (plan 0032):
   `setup-secrets.service` exchanged the guest's workload identity token (guest-login.sh, audience
   `api://ATProto?actx=<requester did>`) and GETs
-  `/xrpc/com.publicdomainrelay.temp.compute.secrets.getSecrets/<contract>` on the requester's ingress.
+  `/xrpc/computer.socialweb.compute.secrets.getSecrets/<contract>` on the requester's ingress.
   A requester without an inbound endpoint (comms mode Firehose, the browser page when the ingress
   proxy does not work) could not deliver secrets at all, and nothing ordered a unit after the bundle.
 - **The decisions (the user's).** getSecrets stays the default and the primary path. Publishing a
@@ -11305,7 +11305,7 @@ to `exec.LookPath("deno")`. The integration hosts hat-7 and hat-9 were prepared 
     `/run/socialweb-guest-agent/secrets.request` and exits 0; without the marker it fails as before.
   - The agent publishes a `guest.publicKey` with tag `secrets` (one tag, a reserved tunnel tag) and,
     on the request file or at once when `getSecrets` is false, posts
-    `com.publicdomainrelay.temp.compute.events.guest.secretsRequested {createdAt}` (no secret). The
+    `computer.socialweb.compute.events.guest.secretsRequested {createdAt}` (no secret). The
     requester records it as `status.contract.secretsRequested` and only then, with `Sealed`, seals the
     bundle (the getSecrets JSON array, `[{path, value, mode?}]`, plus the node claim document of a
     node join) to the latest inbound publicKey of tag `secrets` and applies the controller-owned
@@ -11474,7 +11474,7 @@ to `exec.LookPath("deno")`. The integration hosts hat-7 and hat-9 were prepared 
     `time`) in unix microseconds, so the 30 s rewind and the stored cursor mean the same as on v1.
     It sends `collections` and `dids` (v1: `wantedCollections`, `wantedDids`) when the stream has them.
   - Collections: the 22 explicit NSIDs of `compose.MarketStreamCollections`, not the wildcards
-    `com.publicdomainrelay.temp.market.*` and `com.publicdomainrelay.temp.compute.events.*`. The
+    `computer.socialweb.market.*` and `computer.socialweb.compute.events.*`. The
     market wildcard widens the stream with `market.heartbeat`, `market.offering` and `market.relays`
     records that no stream consumes; the compute.events wildcard matches exactly the 11 we consume
     today but would carry any new NSID under it, and 22 is far under the cap of 100.
@@ -11527,7 +11527,7 @@ to `exec.LookPath("deno")`. The integration hosts hat-7 and hat-9 were prepared 
     market.event copies the sink dropped as duplicates of the PDS stream. The relay logged
     `subscribe_repos_filter` per connection. On the same relay for 60 s: 10.9 kB in 5 s and 211 B/s
     without the filter (23 frames) against 2.0 kB and 43 B/s with it (2 frames). An invalid
-    `wantedCollections=com.publicdomainrelay.temp.fo*` got a 400; `compute.events.*` with one
+    `wantedCollections=computer.socialweb.fo*` got a 400; `compute.events.*` with one
     `wantedDids` was echoed in the info frame.
 
 ### No per-bidder streams on the requester; the bidder watches its requesters' records as a fallback (2026-10-25)

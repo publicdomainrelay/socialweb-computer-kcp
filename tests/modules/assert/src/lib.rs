@@ -8,7 +8,7 @@ use abi::{Call, Event, Handle, Run, entries};
 use serde_json::{Value, json};
 
 const GET: &str = "com.atproto.repo.getRecord";
-const ASSOC: &str = "com.publicdomainrelay.temp.market.association";
+const ASSOC: &str = "computer.socialweb.market.association";
 const ENDORSE: &str = "link.ident.endorsement";
 const PLC: &str = "com.fedfork.exec.identlink.plc";
 const WALK: &str = "com.fedfork.exec.identlink.walk";
@@ -268,7 +268,7 @@ fn agent_chain_handler(run: Run<Value>) -> Result<Handle, String> {
     })
 }
 
-const MARKET: [&str; 2] = ["com.publicdomainrelay.temp.market.", "com.publicdomainrelay.temp.compute."];
+const MARKET: [&str; 2] = ["computer.socialweb.market.", "computer.socialweb.compute."];
 
 /// A listRecords page's records created at or after `since` into `left`, those with no createdAt into `undated`.
 fn tally(st: &mut Value, page: &Value, since: f64) {

@@ -44,7 +44,7 @@ fn run_a(run: Run<Value>) -> Result<Handle, String> {
             h = h
                 .call(get_record("grant", &format!("at://{renter}/{ASSOC}/{r2}")))
                 .call(get_record("endorse", &format!("at://{renter}/{ENDORSE}/{r2}")))
-                .call(get_record("areq", &format!("at://{r2}/com.publicdomainrelay.temp.market.associationRequest/{renter}")))
+                .call(get_record("areq", &format!("at://{r2}/computer.socialweb.market.associationRequest/{renter}")))
                 .call(plc("plc", &r2))
                 .call(walk("walk", &r2));
         }

@@ -536,7 +536,7 @@ impl Swc {
                                 &sess,
                                 &g.url,
                                 &g.aud,
-                                "com.publicdomainrelay.temp.cluster.getKubeconfig",
+                                "computer.socialweb.cluster.getKubeconfig",
                                 Some(&json!({ "name": name, "ttlSeconds": ttl })),
                                 &[],
                             )
@@ -1158,7 +1158,7 @@ pub async fn cleanup_from_disk(
             if let Err(e) = at
                 .delete_record(
                     &s,
-                    "com.publicdomainrelay.temp.badgeBlueKeys",
+                    "computer.socialweb.badgeBlueKeys",
                     k["rkey"].as_str().unwrap_or_default(),
                 )
                 .await

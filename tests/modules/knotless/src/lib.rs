@@ -90,7 +90,7 @@ fn fill_with(r: &str, inputs: &str, files: &str) -> String {
         r##"S=$(jq -n --arg i "$KNOTLESS_IDENTIFIER" --arg p "$KNOTLESS_PASSWORD" '{{identifier: $i, password: $p}}' | curl -sf -H 'content-type: application/json' -d @- "$KNOTLESS_PDS/xrpc/com.atproto.server.createSession")
 J=$(printf %s "$S" | jq -r .accessJwt); D=$(printf %s "$S" | jq -r .did)
 : > {r}.max
-O=com.publicdomainrelay.temp.market.offering
+O=computer.socialweb.market.offering
 for b in $(curl -sf --cacert "$KNOTLESS_CA_CERTS" "$KNOTLESS_RELAY/xrpc/com.atproto.sync.listReposByCollection?collection=$O" | jq -r '.repos[].did' | sort -u); do
   p=$(curl -sf "$KNOTLESS_PLC_URL/$b" | jq -r '.service[] | select(.id == "#atproto_pds") | .serviceEndpoint') || continue
   m=$(curl -sf --cacert "$KNOTLESS_CA_CERTS" "$p/xrpc/com.atproto.repo.getRecord?repo=$b&collection=$O&rkey=self" | jq -r '.value.maxCpus // empty') || continue

@@ -6,7 +6,7 @@ use abi::{Call, Event, Handle, Run, entries};
 use serde_json::{Value, json};
 use steps::{MIN, S, VM_TERMINATED, get_record, host, kube, names, out, ready_pods, termination_rkey};
 
-const N: &str = "com.publicdomainrelay.temp.cluster.";
+const N: &str = "computer.socialweb.cluster.";
 const STEPS: [usize; 6] = [1, 2, 3, 2, 1, 0];
 const DEPLOY: &str = r#"apiVersion: apps/v1
 kind: Deployment

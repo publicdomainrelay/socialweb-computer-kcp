@@ -6,9 +6,9 @@ use sha2::{Digest, Sha256};
 
 pub const T: &str = "computer.socialweb.test.";
 pub const MIN: u64 = 60_000;
-pub const ASSOC: &str = "com.publicdomainrelay.temp.market.association";
+pub const ASSOC: &str = "computer.socialweb.market.association";
 pub const ENDORSE: &str = "link.ident.endorsement";
-pub const VM_TERMINATED: &str = "com.publicdomainrelay.temp.compute.events.vm.terminated";
+pub const VM_TERMINATED: &str = "computer.socialweb.compute.events.vm.terminated";
 
 /// Seconds of an ISO time (UTC, `Z`).
 pub fn secs(iso: &str) -> f64 {

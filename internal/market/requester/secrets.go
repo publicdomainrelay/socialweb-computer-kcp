@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	SecretsNSID = "com.publicdomainrelay.temp.compute.secrets"
+	SecretsNSID = "computer.socialweb.compute.secrets"
 
 	SecretsRoute = "/xrpc/" + SecretsNSID + ".getSecrets"
 

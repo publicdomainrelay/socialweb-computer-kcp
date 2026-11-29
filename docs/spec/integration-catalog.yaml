@@ -273,9 +273,9 @@ entries:
       svc-gatewayapi-gateway-api-local status.endpoint; owner from the gateway owner-sessions.json
       (exactly 1) via com.atproto.server.createSession over the network CA. Service-auth tokens from
       com.atproto.server.getServiceAuth with aud = the GatewayAPI gateway-api audience and a per
-      method lxm. Calls com.publicdomainrelay.temp.cluster.getKubeconfig,
+      method lxm. Calls computer.socialweb.cluster.getKubeconfig,
       computer.socialweb.k8s.kubectlApplyServerSide and
-      com.publicdomainrelay.temp.cluster.revokeIdentity. Uses the kubeconfig through client-go and
+      computer.socialweb.cluster.revokeIdentity. Uses the kubeconfig through client-go and
       /usr/local/bin/kubectl with a PATH that lacks socialweb-credential.
     asserts: >
       getKubeconfig {"name":"tenant","ttlSeconds":3600} is 200 with Cache-Control no-store. The
@@ -323,8 +323,8 @@ entries:
       /xrpc/com.fedfork.atprotoOauthQR. Relay fake: com.atproto.sync.subscribeRepos websocket in
       cbor or json frames. Jetstream fake: commit frames with time_us. EventStream objects (source
       relay or jetstream, collections, optional dids, handler sink) on a fake API with 20ms retry.
-      Records: com.publicdomainrelay.temp.market.rfp, .bid, .accept, .receipt; association claims as
-      com.publicdomainrelay.temp.badgeBlueKeys.
+      Records: computer.socialweb.market.rfp, .bid, .accept, .receipt; association claims as
+      computer.socialweb.badgeBlueKeys.
     asserts: >
       Relay and jetstream record each requested cursor and replay the backlog above it (resume is
       observable); the relay can close after N events to force a reconnect. The inbox dedupes on
@@ -341,7 +341,7 @@ entries:
       Offline (market_fixtures_test.go). Each account subtest has its own PDS account and a
       com.atproto.server.createSession session; the OAuth modes use a DPoP-bound session as client
       fixture-browser, fixture-delegated or (via the one-shot QR transfer with a Bearer service-auth
-      token) fixture-qr. Each transport subtest writes one com.publicdomainrelay.temp.market.bid with
+      token) fixture-qr. Each transport subtest writes one computer.socialweb.market.bid with
       com.atproto.repo.createRecord and delivers it into an inbox keyed by at-uri#cid. XRPC: by
       com.atproto.repo.getRecord. subscribeRepos: com.atproto.sync.subscribeRepos opened before the
       write. JetStream: an EventStream (jetstream, collections [bid], dids [account]). Both:
@@ -363,7 +363,7 @@ entries:
     actors: [account holder, pds, relay, event stream controller]
     setup: >
       Offline. A relay EventStream (relayUrls [fake relay], collections
-      [com.publicdomainrelay.temp.market.bid], dids [account]). One bid record; the relay publishes
+      [computer.socialweb.market.bid], dids [account]). One bid record; the relay publishes
       its commit at seq 1 and again at seq 2.
     asserts: >
       Both firehose events reach the handler within 15s. Both copies plus the getRecord copy give
@@ -387,7 +387,7 @@ entries:
     source: test/integration/market_matrix_test.go
     actors: [account holder, pds]
     setup: >
-      Offline. One record each of com.publicdomainrelay.temp.market.bid, .receipt and .accept,
+      Offline. One record each of computer.socialweb.market.bid, .receipt and .accept,
       delivered by getRecord in the order accept, bid, receipt, accept.
     asserts: Exactly 3 objects after exactly 4 applies; the early accept does not block.
     cleanup: PDS closed, stores removed.
@@ -425,7 +425,7 @@ entries:
     source: test/integration/market_matrix_test.go
     actors: [account holder, pds]
     setup: >
-      Offline. com.atproto.repo.putRecord of a com.publicdomainrelay.temp.badgeBlueKeys claim (rkey
+      Offline. com.atproto.repo.putRecord of a computer.socialweb.badgeBlueKeys claim (rkey
       fixture-claim-<subject>, keyId a random did:plc, challenge the account DID, service, nonce,
       createdAt), then com.atproto.repo.deleteRecord.
     asserts: >
@@ -478,7 +478,7 @@ entries:
       workflowRef the bundled workflow of the case; perspective, selfDid, subjectDid,
       counterpartyDid, rootRequesterDid from the case; args {matrixCase: <case>}; inputs mode=full,
       self-did, perspective, subject-did, counterparty-did, root-requester-did and strong-ref record
-      JSON for com.publicdomainrelay.temp.market.rfp, .bid and .accept; activeDeadlineSeconds 120;
+      JSON for computer.socialweb.market.rfp, .bid and .accept; activeDeadlineSeconds 120;
       ttlSecondsAfterFinished 600.
     asserts: >
       Within 2m each run is Succeeded with exitStatus success and condition Complete=True;
@@ -555,8 +555,8 @@ entries:
       policy records are disabled"; consoleOutput is empty; no new deno policy process after 10s.
     cleanup: The PolicyWorkflow is deleted; the run expires by TTL.
     cases:
-      - "typescript (computer.socialweb.temp.policy.typescript)"
-      - "deno-worker (com.publicdomainrelay.temp.market.policies.denoWorker)"
+      - "typescript (computer.socialweb.policy.typescript)"
+      - "deno-worker (computer.socialweb.market.policies.denoWorker)"
 
   - id: TestPolicyWorkflowRunTTLDeletesFinishedRun
     kind: integration
@@ -640,9 +640,9 @@ entries:
     setup: >
       Shared 2-bidder network with gateway. Gateway endpoint from Exposure
       svc-gatewayapi-gateway-api-local, audience from GatewayAPI gateway-api; owner from
-      owner-sessions.json; tokens with lxm com.publicdomainrelay.temp.cluster.<method>. Websocket
-      /xrpc/com.publicdomainrelay.temp.cluster.subscribeClusters (binary CBOR frames) for the owner
-      and for a fresh createAccount account. POST com.publicdomainrelay.temp.cluster.createCluster
+      owner-sessions.json; tokens with lxm computer.socialweb.cluster.<method>. Websocket
+      /xrpc/computer.socialweb.cluster.subscribeClusters (binary CBOR frames) for the owner
+      and for a fresh createAccount account. POST computer.socialweb.cluster.createCluster
       {name: demo}; a subscription with ?name=nope. Then namespace it-srv and pod it-stream in demo,
       later deleted.
     asserts: >
@@ -867,8 +867,8 @@ entries:
     setup: >
       `soak orphans` --app (soakreq), --older-than (1h). Finds the app DID and repo listener from
       `dev status`, lists every ComputeContract (status.contract.payload.uri, status.contract.rfp.uri),
-      pages com.atproto.repo.listRecords for com.publicdomainrelay.temp.compute.vm and
-      com.publicdomainrelay.temp.market.rfp.
+      pages com.atproto.repo.listRecords for computer.socialweb.compute.vm and
+      computer.socialweb.market.rfp.
     asserts: >
       A compute.vm record older than --older-than whose URI and rfp URI no live ComputeContract
       claims is an orphan; one JSON line each, then a summary {contracts, vms, rfps, older,
@@ -1347,7 +1347,7 @@ entries:
       --exec 'sleep 3000'` until the contract in root:<name> is Held (the requester keeps running
       while the ssh session lasts). Each case then deletes the ComputeContract with `kubectl delete
       --wait=false` and reads the contract, the requester core log, the requester repo
-      (com.atproto.repo.listRecords of com.publicdomainrelay.temp.compute.events.vm.delete), the
+      (com.atproto.repo.listRecords of computer.socialweb.compute.events.vm.delete), the
       bidder's Bid, ComputeVM and FirecrackerVM, the VM user unit and the VM work dir.
     asserts: >
       Every ComputeContract the requester runs carries the finalizer
@@ -1468,11 +1468,11 @@ entries:
       Own network: --bidders 1, no gateway. A held contract with a webrtc tunnel. Before the client
       connects, an outbound guest.publicKey ContractEvent is created in the requester workspace and
       reaches Submitted. Then a client on the guest, with the bearer of guest-login.sh token
-      <audience>, opens GET /xrpc/com.publicdomainrelay.temp.compute.guest.subscribeEvents?cursor=0 on
+      <audience>, opens GET /xrpc/computer.socialweb.compute.guest.subscribeEvents?cursor=0 on
       the bidder's local GuestControlPlane base, and a second outbound ContractEvent is created.
     asserts: >
       The client receives both events as JSON text frames {$type:
-      com.publicdomainrelay.temp.compute.guest.subscribeEvents#event, seq, uri, cid, record}, in seq
+      computer.socialweb.compute.guest.subscribeEvents#event, seq, uri, cid, record}, in seq
       order, and an empty binary keepalive within 30 s of silence. A replayed submitEvent of the same
       market.event answers 200 and adds no entry. Reconnecting with the last seq receives nothing old;
       a cursor past the last seq gets a FutureCursor error frame and a close. A guest.publicKey the

@@ -1,1 +1,1 @@
-{"$type": "computer.socialweb.temp.policy.wasm", "name": "allow-all", "module": "AGFzbQEAAAA="}
+{"$type": "computer.socialweb.policy.wasm", "name": "allow-all", "module": "AGFzbQEAAAA="}

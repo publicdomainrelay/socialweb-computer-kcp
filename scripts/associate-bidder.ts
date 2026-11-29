@@ -50,7 +50,7 @@ const session = await json(`${pds}/xrpc/com.atproto.server.createSession`, {
   body: JSON.stringify({ identifier: handle, password }),
 });
 
-const GRANT = "com.publicdomainrelay.temp.market.association";
+const GRANT = "computer.socialweb.market.association";
 const ENDORSEMENT = "link.ident.endorsement";
 function call(method: string, body: Record<string, unknown>): Promise<any> {
   return json(`${pds}/xrpc/com.atproto.repo.${method}`, {

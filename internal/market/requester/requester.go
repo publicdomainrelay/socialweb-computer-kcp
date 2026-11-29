@@ -90,7 +90,7 @@ const (
 
 	MaxRecordBids = 20
 
-	PolicyGhaLiteNSID = "computer.socialweb.temp.policy.ghalite"
+	PolicyGhaLiteNSID = "computer.socialweb.policy.ghalite"
 
 	DefaultComputeDisk = "50G"
 

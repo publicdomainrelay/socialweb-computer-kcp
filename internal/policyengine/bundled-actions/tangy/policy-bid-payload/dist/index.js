@@ -9665,7 +9665,7 @@ async function scopeDecide(opts) {
 var BID_PAYLOAD_FILTER_POLICY_NAME = "bid-payload";
 function createBidPayloadFilterPolicy() {
   const DEFAULT_ALLOWED = [
-    "com.publicdomainrelay.temp.market.bids.free"
+    "computer.socialweb.market.bids.free"
   ];
   return {
     kind: "work",

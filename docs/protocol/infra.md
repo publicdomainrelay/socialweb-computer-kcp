@@ -1,6 +1,6 @@
 # infra: deployment records and the gateway cluster API
 
-- lexicons: `lexicons/computer/socialweb/` and `lexicons/com/publicdomainrelay/temp/cluster/`
+- lexicons: `lexicons/computer/socialweb/` and `lexicons/computer/socialweb/cluster/`
 - an Infra or EphemeralInfra kcp object is a deployment; its record in the owner's repo is the same deployment, readable from any device
 - the gateway serves tenant Kubernetes clusters over two XRPC families: `cluster.*` (lifecycle, kubeconfig) and `computer.socialweb.k8s.*` (apply, read a Job)
 - index: [README.md](README.md). sequence step: [S2](README.md#step-s2) and [S9](README.md#step-s9)
@@ -13,16 +13,16 @@
 | `computer.socialweb.ephemeralInfra` | record | object name, successor rkey | [ephemeralInfra](#computersocialwebephemeralinfra) |
 | `computer.socialweb.k8s.kubectlApplyServerSide` | procedure | - | [k8s](#computersocialwebk8s) |
 | `computer.socialweb.k8s.getJob` | query | - | [k8s](#computersocialwebk8s) |
-| `com.publicdomainrelay.temp.cluster.createCluster` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.getKubeconfig` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.listClusters` | query | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.controlPlaneUp` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.controlPlaneDown` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.deleteCluster` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.revokeIdentity` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.listKubeconfigs` | query | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.revokeKubeconfig` | procedure | - | [cluster](#compublicdomainrelaytempcluster) |
-| `com.publicdomainrelay.temp.cluster.subscribeClusters` | subscription | - | [cluster](#compublicdomainrelaytempcluster) |
+| `computer.socialweb.cluster.createCluster` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.getKubeconfig` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.listClusters` | query | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.controlPlaneUp` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.controlPlaneDown` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.deleteCluster` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.revokeIdentity` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.listKubeconfigs` | query | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.revokeKubeconfig` | procedure | - | [cluster](#computersocialwebcluster) |
+| `computer.socialweb.cluster.subscribeClusters` | subscription | - | [cluster](#computersocialwebcluster) |
 
 ## Objects And Records
 
@@ -233,7 +233,7 @@ sequenceDiagram
 - no kubeconfig needed: apply a Job, then poll `getJob` until `Succeeded`
 - callers: any atproto client with service auth (README curl and `goat account service-auth --lxm` examples)
 
-## com.publicdomainrelay.temp.cluster
+## computer.socialweb.cluster
 
 | NSID | type | input | output | does |
 |---|---|---|---|---|
@@ -249,11 +249,11 @@ sequenceDiagram
 | `cluster.subscribeClusters` | subscription | `name` | frames `#cluster`, `#member`, `#nodeClaim`, `#info` (`SnapshotComplete`) | connect snapshot, then changes |
 
 - phases: `Unavailable` (cold, store kept), `Initializing`, `Ready`, `Draining`
-- served by `internal/xrpcserver` (`NSIDPrefix` = `com.publicdomainrelay.temp.cluster.`); `subscribeClusters` verifies on the WebSocket upgrade (`internal/xrpcserver/subscribe.go`)
+- served by `internal/xrpcserver` (`NSIDPrefix` = `computer.socialweb.cluster.`); `subscribeClusters` verifies on the WebSocket upgrade (`internal/xrpcserver/subscribe.go`)
 - served command: `socialweb-computer serve gateway xrpc`
 - auth: the same service-auth check (`lxm` = the NSID)
 - callers: `internal/gatewayhttp/cluster.go` `XRPCClusterGateway` (service auth per audience and NSID); the web `/api/clusters/*` routes call the gateway directly, not over XRPC
-- OAuth scopes: `rpc:com.publicdomainrelay.temp.cluster.<method>?aud=*` in the gateway scope (`internal/app/compose/atprotoscope.go` `clusterScope`) and `K8sOAuthScope` (`internal/atproto/oauth/scope.go`). `revokeIdentity`, `subscribeClusters`, `listKubeconfigs` and `revokeKubeconfig` are not in those sets
+- OAuth scopes: `rpc:computer.socialweb.cluster.<method>?aud=*` in the gateway scope (`internal/app/compose/atprotoscope.go` `clusterScope`) and `K8sOAuthScope` (`internal/atproto/oauth/scope.go`). `revokeIdentity`, `subscribeClusters`, `listKubeconfigs` and `revokeKubeconfig` are not in those sets
 - node scaling: a NodeClaim rents a market VM through the same RFP flow: [market.md](market.md); the system view: [../SYSTEM.md](../SYSTEM.md#tenant-kubernetes-clusters-gateway)
 
 ## See Also

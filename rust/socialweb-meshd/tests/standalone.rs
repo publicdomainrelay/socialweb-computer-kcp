@@ -225,7 +225,7 @@ fn roster(vms: &[&Vm]) -> serde_json::Value {
 
 fn publish(dir: &Path, roster: &serde_json::Value) {
     let record = serde_json::json!({
-        "uri": "at://did:plc:test/com.publicdomainrelay.temp.meshRoster/run",
+        "uri": "at://did:plc:test/computer.socialweb.meshRoster/run",
         "cid": "bafy",
         "value": roster,
     });

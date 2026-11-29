@@ -165,7 +165,7 @@ func TestBidderAttachedPoliciesFailClosed(t *testing.T) {
 			return market.StrongRef{URI: ref.URI, CID: ref.CID}
 		}, "the second job denies"},
 		{"attached-typescript-record", func(h *policytest.Harness) market.StrongRef {
-			ref := h.World.RecordOfType(policytest.Requester, "computer.socialweb.temp.policy.typescript", "ts", policytest.RecordFixture("typescript"))
+			ref := h.World.RecordOfType(policytest.Requester, "computer.socialweb.policy.typescript", "ts", policytest.RecordFixture("typescript"))
 			return market.StrongRef{URI: ref.URI, CID: ref.CID}
 		}, "not gha-lite"},
 		{"attached-record-missing", func(h *policytest.Harness) market.StrongRef {

@@ -21,10 +21,10 @@ metadata:
     socialweb.computer/declared-state: testaccounts
 spec:
   repoRef: {group: socialweb.computer, kind: AtprotoRepo, name: repo-did-plc-ocnuqjlzgohypj3zoznermms}
-  collection: com.publicdomainrelay.temp.market.association
+  collection: computer.socialweb.market.association
   rkey: "did:plc:4vcig7s43z3nyqrnepmcfzqt"
   deletionPolicy: Retain
-  record: {"$type": "com.publicdomainrelay.temp.market.association", "agent": "did:plc:4vcig7s43z3nyqrnepmcfzqt", "createdAt": "2026-11-11T00:00:00Z"}
+  record: {"$type": "computer.socialweb.market.association", "agent": "did:plc:4vcig7s43z3nyqrnepmcfzqt", "createdAt": "2026-11-11T00:00:00Z"}
 ---
 apiVersion: socialweb.computer/v1alpha1
 kind: AtprotoRecord
@@ -49,10 +49,10 @@ metadata:
     socialweb.computer/declared-state: testaccounts
 spec:
   repoRef: {group: socialweb.computer, kind: AtprotoRepo, name: repo-did-plc-ocnuqjlzgohypj3zoznermms}
-  collection: com.publicdomainrelay.temp.market.association
+  collection: computer.socialweb.market.association
   rkey: "did:plc:2l2wdry77c7jtucbslstagkj"
   deletionPolicy: Retain
-  record: {"$type": "com.publicdomainrelay.temp.market.association", "agent": "did:plc:2l2wdry77c7jtucbslstagkj", "createdAt": "2026-11-11T00:00:00Z"}
+  record: {"$type": "computer.socialweb.market.association", "agent": "did:plc:2l2wdry77c7jtucbslstagkj", "createdAt": "2026-11-11T00:00:00Z"}
 ---
 apiVersion: socialweb.computer/v1alpha1
 kind: AtprotoRecord
@@ -119,7 +119,7 @@ metadata:
     socialweb.computer/declared-state: testaccounts
 spec:
   repoRef: {group: socialweb.computer, kind: AtprotoRepo, name: repo-did-plc-ocnuqjlzgohypj3zoznermms}
-  collection: com.publicdomainrelay.temp.auth.allowlist.rbacDid
+  collection: computer.socialweb.auth.allowlist.rbacDid
   rkey: 3msbt7ah2222m
   deletionPolicy: Retain
-  record: {"$type": "com.publicdomainrelay.temp.auth.allowlist.rbacDid", "allowed": {"allowSelf": ["did:plc:ocnuqjlzgohypj3zoznermms"]}, "createdAt": "2026-08-04T20:13:39.712Z", "protects": {"allowSelf": {"scope": "account.auth", "service": ""}}}
+  record: {"$type": "computer.socialweb.auth.allowlist.rbacDid", "allowed": {"allowSelf": ["did:plc:ocnuqjlzgohypj3zoznermms"]}, "createdAt": "2026-08-04T20:13:39.712Z", "protects": {"allowSelf": {"scope": "account.auth", "service": ""}}}

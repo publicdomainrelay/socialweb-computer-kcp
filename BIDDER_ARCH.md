@@ -93,7 +93,7 @@ a borrowed `at://<operator handle>` entry is dropped), and the operator's repo h
 bidder DID:
 
 ```json
-{"$type": "com.publicdomainrelay.temp.market.association", "agent": "did:plc:<bidder>", "createdAt": "2026-11-11T00:00:00Z"}
+{"$type": "computer.socialweb.market.association", "agent": "did:plc:<bidder>", "createdAt": "2026-11-11T00:00:00Z"}
 {"$type": "link.ident.endorsement", "agent": "did:plc:<bidder>"}
 ```
 
@@ -126,9 +126,9 @@ All three run the release binary at
 
 Association-record state (old `badgeBlueKeys/association` mirrors, superseded by the ident.link cut-over and deleted):
 
-- this host: `at://did:plc:vxd7pmlhw6bnpyu6wngewthn/com.publicdomainrelay.temp.badgeBlueKeys/association`,
+- this host: `at://did:plc:vxd7pmlhw6bnpyu6wngewthn/computer.socialweb.badgeBlueKeys/association`,
   cid `bafyreiapgmzf3cgdmpxefzonba52xk5lo6kojkd2eijyiq2yg6jtmirjpm`
-- hat-9: `at://did:plc:cjuftobfmmmdkmblcl4h54eb/com.publicdomainrelay.temp.badgeBlueKeys/association`,
+- hat-9: `at://did:plc:cjuftobfmmmdkmblcl4h54eb/computer.socialweb.badgeBlueKeys/association`,
   cid `bafyreiebup7ijio2u73l2sgz4bfpginggbqdjxiqxfspjg5tzcw2da5czm`
 
 ## Install, upgrade, delete

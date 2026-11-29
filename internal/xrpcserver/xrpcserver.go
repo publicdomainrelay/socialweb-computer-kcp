@@ -31,7 +31,7 @@ import (
 const (
 	XRPCPrefix = "/xrpc/"
 
-	NSIDPrefix = "com.publicdomainrelay.temp.cluster."
+	NSIDPrefix = "computer.socialweb.cluster."
 
 	K8sNSIDPrefix = "computer.socialweb.k8s."
 

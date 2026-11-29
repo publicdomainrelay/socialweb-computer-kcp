@@ -2,7 +2,7 @@
 
 - how a requester rents a guest from a bidder over atproto records: rfp, bid, accept, receipt, event
 - index of this tree: [README.md](README.md) (steps S0 to S9); one row per lexicon: [lexicons-market.md](lexicons-market.md); the events under a receipt: [guest-events.md](guest-events.md)
-- NSID prefix of every record here: `com.publicdomainrelay.temp.`; names below drop it (`market.rfp` = `com.publicdomainrelay.temp.market.rfp`)
+- NSID prefix of every record here: `computer.socialweb.`; names below drop it (`market.rfp` = `computer.socialweb.market.rfp`)
 - constants: `internal/atproto/market/nsid.go`; record builders: `internal/atproto/market/records.go`, `internal/atproto/market/attest.go`
 - requester side: `internal/market/requester` (component `internal/services/requester`); bidder side: `internal/market/bidder` (component `internal/services/bidder`)
 - applications talk ONLY over these records and XRPC calls. a shared kcp is never a data channel ([../KCP.md](../KCP.md))
@@ -23,7 +23,7 @@
 | step | record | repo | rkey | strongRefs it holds |
 |---|---|---|---|---|
 | [S3](README.md#step-s3) | `compute.vm` | requester | TID (`CreateRecord`) | none. `user_data` = cloud-init from `cloudinit.BuildUserData` |
-| [S3](README.md#step-s3) | policy record `computer.socialweb.temp.policy.ghalite` | requester | TID | none ([policy.md](policy.md)) |
+| [S3](README.md#step-s3) | policy record `computer.socialweb.policy.ghalite` | requester | TID | none ([policy.md](policy.md)) |
 | [S3](README.md#step-s3) | `market.rfp` | requester | TID (`market.CreateRFP`) | `payload` -> `compute.vm`, `policies[]` -> policy record, `ingress[]` -> `ingress.webRTC` listen |
 | [S4](README.md#step-s4) | `compute.config.wif.simple` | bidder | `<bid rkey>-config` | none |
 | [S4](README.md#step-s4) | `market.bids.free` | bidder | `<bid rkey>-payload` | none |

@@ -45,13 +45,13 @@ spec:
               nsid:
                 type: string
                 enum:
-                  - com.publicdomainrelay.temp.compute.events.guest.publicKey
-                  - com.publicdomainrelay.temp.compute.events.guest.signalWebRTC
-                  - com.publicdomainrelay.temp.compute.events.guest.secrets
-                  - com.publicdomainrelay.temp.compute.events.guest.agentStart
-                  - com.publicdomainrelay.temp.compute.events.guest.secretsUpdated
-                  - com.publicdomainrelay.temp.compute.events.guest.r2Start
-                  - com.publicdomainrelay.temp.compute.events.guest.r2Release
+                  - computer.socialweb.compute.events.guest.publicKey
+                  - computer.socialweb.compute.events.guest.signalWebRTC
+                  - computer.socialweb.compute.events.guest.secrets
+                  - computer.socialweb.compute.events.guest.agentStart
+                  - computer.socialweb.compute.events.guest.secretsUpdated
+                  - computer.socialweb.compute.events.guest.r2Start
+                  - computer.socialweb.compute.events.guest.r2Release
               kind:
                 type: string
                 maxLength: 32

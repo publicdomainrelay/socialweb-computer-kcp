@@ -573,13 +573,13 @@ again; user_data installs `atirc-agent.service`
   provisioning), served streamed at `/v1/downloads/<sha256>/socialweb-computer-x86_64` and installed by
   the same unit as `/usr/local/bin/socialweb-computer`. The requester marks it in user_data as
   `/etc/socialweb-computer/guest-tools/<tool>`.
-- Guest events live under `com.publicdomainrelay.temp.compute.events.guest.*` in the market.event
+- Guest events live under `computer.socialweb.compute.events.guest.*` in the market.event
   envelope. The guest holds no repo key: it POSTs `{acceptUri, acceptCid, record}` to GuestControlPlane
   `POST /v1/events` (vm.onNetwork, guest.publicKey, guest.signalWebRTC, guest.secretsRequested,
   guest.secretsApplied, guest.requesterDid, guest.memoryPressure, guest.oomKill; never guest.secrets, guest.agentStart or
   guest.secretsUpdated) and the bidder signs and publishes them; requester events to the guest
   (guest.publicKey, guest.signalWebRTC, guest.secrets, guest.agentStart, guest.secretsUpdated) reach it through the bidder's per-ComputeVM queue
-  and the XRPC subscription `com.publicdomainrelay.temp.compute.guest.subscribeEvents` (WebSocket,
+  and the XRPC subscription `computer.socialweb.compute.guest.subscribeEvents` (WebSocket,
   `cursor`, JSON text frames, an empty binary keepalive every 25 s). The guest bearer is the
   `Authorization` header only. The bidder routes by NSID prefix and never opens a sealed body.
 - Guest memory. The guest image swaps to zram by default (zstd, half the guest's RAM: the generator
@@ -623,7 +623,7 @@ again; user_data installs `atirc-agent.service`
   requester), owned by its ComputeContract.
 - Secrets. `spec.secretsRef` names a bundle in the requester's OpenBao (`[{path, value, mode?}]`,
   mode octal and at most 0600). The primary path is getSecrets: the guest's `setup-secrets.service`
-  exchanges its workload identity token and GETs `/xrpc/com.publicdomainrelay.temp.compute.secrets.getSecrets/<contract>`
+  exchanges its workload identity token and GETs `/xrpc/computer.socialweb.compute.secrets.getSecrets/<contract>`
   from the requester's ingress. A sealed fallback exists for a requester whose ingress may not work
   (the browser page): it runs only when the requester's `spec.secretsFallback` is `Sealed`
   (MarketRequester, Requester; default `None`; `run request -- --secrets-fallback Sealed`), and only

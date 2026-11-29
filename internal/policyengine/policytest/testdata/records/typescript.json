@@ -1,1 +1,1 @@
-{"$type": "computer.socialweb.temp.policy.typescript", "name": "allow-all", "source": "export default () => ({ allow: true, violations: [] });"}
+{"$type": "computer.socialweb.policy.typescript", "name": "allow-all", "source": "export default () => ({ allow: true, violations: [] });"}

@@ -13,7 +13,7 @@ import (
 
 const (
 	EndorsementNSID = "link.ident.endorsement"
-	GrantNSID       = "com.publicdomainrelay.temp.market.association"
+	GrantNSID       = "computer.socialweb.market.association"
 	AgentOfPrefix   = "https://ident.link/agent-of/"
 	DefaultMaxDepth = 100
 	DefaultBudget   = 256

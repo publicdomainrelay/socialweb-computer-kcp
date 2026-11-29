@@ -1,0 +1,23 @@
+{
+  "lexicon": 1,
+  "id": "computer.socialweb.market.bid",
+  "description": "A bid on an RFP, written by the bidder.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["rfp", "payload", "signatures"],
+        "properties": {
+          "rfp": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The market.rfp this bid answers." },
+          "config": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The bid configuration, such as a compute.config.wif.simple record." },
+          "payload": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The terms: a market.bids.free or market.bids.x402 record." },
+          "ingress": { "type": "array", "items": { "type": "ref", "ref": "com.atproto.repo.strongRef" }, "description": "The bidder's computer.socialweb.ingress.webRTC listen records, including the STUN servers it gathers with." },
+          "createdAt": { "type": "string", "format": "datetime" },
+          "signatures": { "type": "ref", "ref": "network.attested.signature#signatures" }
+        }
+      }
+    }
+  }
+}

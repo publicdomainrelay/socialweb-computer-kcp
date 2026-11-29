@@ -8,8 +8,8 @@ use serde_json::{Value, json};
 use steps::{MIN, S, VM_TERMINATED, get_record, host, kube, out, termination_rkey};
 
 /// The host's edge-triggered memory events (optional: older bidders write none).
-const PRESSURE: &str = "com.publicdomainrelay.temp.compute.events.vm.memoryPressure";
-const OOM_KILLED: &str = "com.publicdomainrelay.temp.compute.events.vm.oomKilled";
+const PRESSURE: &str = "computer.socialweb.compute.events.vm.memoryPressure";
+const OOM_KILLED: &str = "computer.socialweb.compute.events.vm.oomKilled";
 
 /// In the guest, detached: the hog holds RAM down to (100 - pct)% available, a 64 MiB fsync'd write loops beside it for
 /// `secs`; one status line per write. `$1` secs, `$2` pct.

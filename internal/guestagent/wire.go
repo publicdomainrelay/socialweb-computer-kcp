@@ -1,7 +1,7 @@
 package guestagent
 
 const (
-	nsidPrefix = "com.publicdomainrelay.temp.compute."
+	nsidPrefix = "computer.socialweb.compute."
 
 	OnNetworkNSID = nsidPrefix + "events.vm.onNetwork"
 

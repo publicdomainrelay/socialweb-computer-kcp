@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	WIFSimpleNSID = "com.publicdomainrelay.temp.compute.config.wif.simple"
+	WIFSimpleNSID = "computer.socialweb.compute.config.wif.simple"
 
 	WIFToIssue = "openbao-identity-oidc"
 

@@ -27,7 +27,7 @@ goat get at://did:plc:ocnuqjlzgohypj3zoznermms/link.ident.endorsement/did:plc:4v
 
 ## Grant (ours)
 
-- NSID `com.publicdomainrelay.temp.market.association` (same name, new shape), principal repo, rkey = agent DID
+- NSID `computer.socialweb.market.association` (same name, new shape), principal repo, rkey = agent DID
 - pair without grant: attribution only, never trusted. grant without pair: nothing
 - no role: an agent of P is P's agent as requester, bidder, atirc peer, sub-agent
 - no `parent`: chains come from DID docs
@@ -40,11 +40,11 @@ goat get at://did:plc:ocnuqjlzgohypj3zoznermms/link.ident.endorsement/did:plc:4v
 | `createdAt` | yes | |
 
 ```json
-{"$type":"com.publicdomainrelay.temp.market.association","agent":"did:plc:4vcig7s43z3nyqrnepmcfzqt","createdAt":"2026-11-11T00:00:00Z"}
+{"$type":"computer.socialweb.market.association","agent":"did:plc:4vcig7s43z3nyqrnepmcfzqt","createdAt":"2026-11-11T00:00:00Z"}
 ```
 
 ```json
-{"$type":"com.publicdomainrelay.temp.market.association","agent":"did:plc:r2guestaaaaaaaaaaaaaaaaa","contract":{"uri":"at://did:plc:lpfuqerea3deuoyrn7ojser4/com.publicdomainrelay.temp.market.accept/3m5abc","cid":"bafyrei..."},"expiresAt":"2026-11-11T01:00:00Z","createdAt":"2026-11-11T00:00:00Z"}
+{"$type":"computer.socialweb.market.association","agent":"did:plc:r2guestaaaaaaaaaaaaaaaaa","contract":{"uri":"at://did:plc:lpfuqerea3deuoyrn7ojser4/computer.socialweb.market.accept/3m5abc","cid":"bafyrei..."},"expiresAt":"2026-11-11T01:00:00Z","createdAt":"2026-11-11T00:00:00Z"}
 ```
 
 | kind | `contract` | `expiresAt` | ends at |
@@ -221,8 +221,8 @@ Vectors `vectors.json` (atlibs-identlink root; kcp `internal/identlink/vectors.j
 {"now":"2026-11-11T00:00:00Z",
  "dids":{"did:plc:a":{"alsoKnownAs":["https://ident.link/agent-of/did:plc:p"]},"did:plc:p":{"alsoKnownAs":[]},"did:plc:gone":null},
  "records":{"at://did:plc:p/link.ident.endorsement/did:plc:a":{"$type":"link.ident.endorsement","agent":"did:plc:a"},
-            "at://did:plc:p/com.publicdomainrelay.temp.market.association/did:plc:a":{"$type":"com.publicdomainrelay.temp.market.association","agent":"did:plc:a","createdAt":"2026-11-10T00:00:00Z"}},
- "held":{"at://did:plc:p/com.publicdomainrelay.temp.market.accept/1":true},
+            "at://did:plc:p/computer.socialweb.market.association/did:plc:a":{"$type":"computer.socialweb.market.association","agent":"did:plc:a","createdAt":"2026-11-10T00:00:00Z"}},
+ "held":{"at://did:plc:p/computer.socialweb.market.accept/1":true},
  "cases":[{"name":"one edge standing","agent":"did:plc:a","options":{},"want":{"ancestors":[{"did":"did:plc:p","depth":1}],"roots":["did:plc:p"],"truncated":false}}]}
 ```
 

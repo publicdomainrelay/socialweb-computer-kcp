@@ -10,7 +10,7 @@ use abi::{Event, Handle, Run, entries};
 use serde_json::{Value, json};
 use steps::{MIN, S, get_record, host, kube, out};
 
-const OFFERING: &str = "com.publicdomainrelay.temp.market.offering";
+const OFFERING: &str = "computer.socialweb.market.offering";
 const LIVE: [&str; 5] = ["", "Pending", "Preparing", "Booting", "Running"];
 
 struct Shape {
@@ -657,11 +657,11 @@ fn backtoback_0014(run: Run<Value>) -> Result<Handle, String> {
             // the bidder's offering first (it publishes it once its pinned guest image verified: minutes after dev up)
             h = h
                 .call(host("log0", "bidder.logCount", json!({ "name": b["name"], "texts": [EARLY_KILL] })))
-                .call(get_record("off", &format!("at://{}/com.publicdomainrelay.temp.market.offering/self", b["did"].as_str().unwrap_or_default())))
+                .call(get_record("off", &format!("at://{}/computer.socialweb.market.offering/self", b["did"].as_str().unwrap_or_default())))
                 .timer("deadline", (count * 7 + 10) * MIN + 10 * MIN);
         }
         Event::Timer { id } if id == "offretry" => {
-            h = h.call(get_record("off", &format!("at://{}/com.publicdomainrelay.temp.market.offering/self", s.st["bidder"]["did"].as_str().unwrap_or_default())));
+            h = h.call(get_record("off", &format!("at://{}/computer.socialweb.market.offering/self", s.st["bidder"]["did"].as_str().unwrap_or_default())));
         }
         Event::Timer { id } if id == "deadline" => return Ok(s.fail(format!("not done in time (phase {}, VM {i})", s.phase()))),
         Event::Timer { id } if id == format!("held:{i}") && s.is("held") => {

@@ -52,7 +52,7 @@ sequenceDiagram
 | Item | Need |
 | --- | --- |
 | Account | atproto handle, signed in once at `https://ssh.socialweb.computer` (session lives in gateway OpenBao; a deno-era session does not carry over) |
-| ssh key | `com.publicdomainrelay.temp.badgeBlueKeys` key claim in the user's own repo at the **stable rkey** (`keyRkey(did, key)`); `/keys` lists it |
+| ssh key | `computer.socialweb.badgeBlueKeys` key claim in the user's own repo at the **stable rkey** (`keyRkey(did, key)`); `/keys` lists it |
 | Vouch, bidder side | `bidder-tangled-vouch`: a bidder operator vouches the requester: `sh.tangled.graph.vouch` record, rkey = requester DID, in the operator repo |
 | Vouch, requester side | `requester-tangled-vouch`: the requester vouches the bidder operator (other direction) |
 | Vouch cache | bidder and requester cache verdicts up to 5 min: after writing a vouch wait 5 min before retry |

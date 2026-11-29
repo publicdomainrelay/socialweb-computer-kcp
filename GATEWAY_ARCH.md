@@ -158,7 +158,7 @@ root vault, not in the gateway's memory. Alice's observed session:
 ## Cluster API and kubeconfig
 
 `/api/clusters/*` is the HTTP surface used by the browser and by scripts. The same operations are
-also available as gateway XRPC (`com.publicdomainrelay.temp.cluster.*`) on the same handler.
+also available as gateway XRPC (`computer.socialweb.cluster.*`) on the same handler.
 
 For a Ready running cluster, `/api/clusters/kubeconfig` returns a client-certificate kubeconfig whose
 server is:

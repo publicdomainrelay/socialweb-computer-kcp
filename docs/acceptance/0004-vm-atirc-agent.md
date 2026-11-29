@@ -113,9 +113,9 @@ R2=<R2 DID>       # `subject` of requester_association_written in "$CL"
 pds() { curl -s "https://plc.directory/$1" | jq -r '.service[] | select(.id=="#atproto_pds") | .serviceEndpoint'; }
 rec() { curl -s "$(pds "$1")/xrpc/com.atproto.repo.getRecord?repo=$1&collection=$2&rkey=$3" | jq -c '.value // .error'; }
 AGENT=$(curl -s "$(pds "$R2")/xrpc/com.atproto.repo.listRecords?repo=$R2&collection=link.ident.endorsement" | jq -r '.records[].value.agent')
-rec "$RENTER" com.publicdomainrelay.temp.market.association "$R2"  # {agent: R2, contract: the accept, expiresAt, createdAt}
+rec "$RENTER" computer.socialweb.market.association "$R2"  # {agent: R2, contract: the accept, expiresAt, createdAt}
 rec "$RENTER" link.ident.endorsement "$R2"                         # {agent: R2}
-rec "$R2" com.publicdomainrelay.temp.market.association "$AGENT"   # {agent, same contract + expiresAt}
+rec "$R2" computer.socialweb.market.association "$AGENT"   # {agent, same contract + expiresAt}
 rec "$R2" link.ident.endorsement "$AGENT"                          # {agent}
 rec "$AGENT" computer.socialweb.peer "<name>.<R2 handle>"       # {iroh, createdAt}, no lease
 curl -s "https://plc.directory/$R2" | jq -c .alsoKnownAs           # at://<R2 handle>, https://ident.link/agent-of/$RENTER
@@ -131,7 +131,7 @@ Release and its checks:
 ```bash
 $SWC run request release "$NAME" --state-dir "$R"
 for i in 1 2 3; do
-  rec "$RENTER" link.ident.endorsement "$R2"; rec "$RENTER" com.publicdomainrelay.temp.market.association "$R2"
+  rec "$RENTER" link.ident.endorsement "$R2"; rec "$RENTER" computer.socialweb.market.association "$R2"
 done                                                                # RecordNotFound x6
 for d in "$R2" "$AGENT"; do
   curl -s -o /dev/null -w '%{http_code}\n' "https://plc.directory/$d"  # 404 (plc.directory answers 404 for a tombstone)
@@ -148,7 +148,7 @@ wait the event `Published`, see the agent in the owner node's peers, **Release**
 | --- | --- | --- |
 | `requester_agent_mesh_key_written envFile=/etc/atirc/atirc.env keyFile=/etc/atirc/iroh_key.hex mode=0600` | requester log | right after the receipt |
 | `requester_association_request_entry path=/etc/socialweb-computer/association-request.json` | requester log | same second |
-| `requester_association_written subject=<R2 DID> uri=at://<renter>/com.publicdomainrelay.temp.market.association/<R2 DID>` | renter core log (`$CL`) | after agentStart: R2 identity-only starts then; after R2 reports its DID and its associationRequest checks (principal, contract, nonce) |
+| `requester_association_written subject=<R2 DID> uri=at://<renter>/computer.socialweb.market.association/<R2 DID>` | renter core log (`$CL`) | after agentStart: R2 identity-only starts then; after R2 reports its DID and its associationRequest checks (principal, contract, nonce) |
 | AtprotoRecords `peer`, `colocated-<name>-grant`, `colocated-<name>-endorsement`, `colocated-<name>-peer` Applied | R2 core log (guest journal, `socialweb-r2.service`) | after the association ref arrived |
 | `Held`, condition `AtircTokenMinted=True reason=PeerPublished` | contract | 29-45 s after request |
 | `guest_agent_start unit=atirc-agent.service` | guest agent journal | ~1 s after agentStart |

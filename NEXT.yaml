@@ -430,7 +430,7 @@ open:
       restarts kept losing receipts and a guest leaked 2026-10-12T01:31Z), M4-BIDDER-VAULT, M4-BIDDER-BAO-SYNC,
       M4-CONTRACT-RESTORE (now only the ComputeVM-backed store), M4-ONNETWORK, M4-HOST-KEYS (follows
       M1-PROTOCOL-CHECKLIST and needs M1-QR-DEPLOY; decided by the user 2026-10-12: a bidder-signed
-      com.publicdomainrelay.temp.compute.events.vm.hostKeys record in the market.event envelope, reported by
+      computer.socialweb.compute.events.vm.hostKeys record in the market.event envelope, reported by
       a cloud-init module with proof of possession; request-vm-ssh and the door use it with
       StrictHostKeyChecking=yes; the host-side ssh-keyscan is deleted).
       Live on hat-8 2026-10-07 a restarted bidder lost its receipts,
@@ -450,7 +450,7 @@ open:
     title: DOING - the bidder tells the requester when and why a guest ended (vm.terminated).
     body: >
       DOING as P7-M1. Plan 0007 item M4-TERMINATION-EVENT (decided by the user 2026-10-12): new lexicon
-      com.publicdomainrelay.temp.compute.events.vm.terminated, bidder-authored, in the existing market.event
+      computer.socialweb.compute.events.vm.terminated, bidder-authored, in the existing market.event
       envelope; one of plan 0007's two protocol additions with vm.hostKeys (ownership.not_owned,
       ACC7-NO-PROTOCOL-CHANGE). TS side done in atproto-market pre-iroh (eb2aa82 lexicon, 7c4a8f4 bidder
       publish + vm.delete ack + tombstone, bdd423b requester watch, onTerminated hook, ssh abort, no

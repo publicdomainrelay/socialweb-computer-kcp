@@ -20,9 +20,9 @@ spec:
     - name: repo.write
       scope:
         - sh.tangled.graph.vouch
-        - com.publicdomainrelay.temp.market.association
+        - computer.socialweb.market.association
         - link.ident.endorsement
         - app.bsky.actor.profile
         - sh.tangled.actor.profile
         - bot.did.registration
-        - com.publicdomainrelay.temp.auth.allowlist.rbacDid
+        - computer.socialweb.auth.allowlist.rbacDid

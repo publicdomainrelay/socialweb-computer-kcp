@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const PolicyRecordType = "computer.socialweb.temp.policy.ghalite"
+const PolicyRecordType = "computer.socialweb.policy.ghalite"
 
 func PolicyRecordWorkflow(value map[string]any) (json.RawMessage, error) {
 	if kind, _ := value["$type"].(string); kind != PolicyRecordType {

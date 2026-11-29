@@ -236,7 +236,7 @@ The authoritative OAuth role sets are in
 ```bash
 GW=https://k8s.socialweb.computer
 AUD=did:web:k8s.socialweb.computer
-N=com.publicdomainrelay.temp.cluster
+N=computer.socialweb.cluster
 CL=scale-auth-$(date +%s)
 W=~/.tmp/auth-modes-0001
 mkdir -p "$W"
@@ -265,7 +265,7 @@ The association is the ident.link pair + grant
 the gateway adds `https://ident.link/agent-of/<alice DID>` to the requester
 DID's `alsoKnownAs` (its local PDS `plc-rotation.key`; a failure logs
 `gateway_requester_agent_of`), and alice's repo holds
-`com.publicdomainrelay.temp.market.association/<requester DID>` {agent,
+`computer.socialweb.market.association/<requester DID>` {agent,
 createdAt} and `link.ident.endorsement/<requester DID>` {agent}: declared in
 `deploy/testaccounts/alice/identity.yaml`, or written by
 `scripts/associate-bidder.ts` from the Alice account. The identity controller
@@ -284,7 +284,7 @@ ASSOC=$(ssh socialweb.computer "sudo -n -u socialweb env HOME=/var/lib/socialweb
 RI_DID=$(ssh socialweb.computer "sudo -n -u socialweb env HOME=/var/lib/socialweb-computer/socialweb kubectl $ID_ARGS get $MI requester -o jsonpath='{.status.did}'")
 printf 'requester=%s associated=%s\n' "$RI_DID" "$ASSOC"
 curl -s "https://plc.directory/$RI_DID" | jq -c .alsoKnownAs   # holds https://ident.link/agent-of/$ALICE
-for c in link.ident.endorsement com.publicdomainrelay.temp.market.association; do
+for c in link.ident.endorsement computer.socialweb.market.association; do
   curl -s "$APDS/xrpc/com.atproto.repo.getRecord?repo=$ALICE&collection=$c&rkey=$RI_DID" | jq -c '.value // .error'
 done                                                           # {agent: RI_DID}, {agent: RI_DID, createdAt}
 if [ "$ASSOC" != True ]; then
@@ -340,7 +340,7 @@ or written by `scripts/associate-bidder.ts --agent-did <bidder DID>`):
 pair() {  # <bidder DID> <operator DID>
   curl -s "https://plc.directory/$1" | jq -c .alsoKnownAs
   P=$(curl -s "https://plc.directory/$2" | jq -r '.service[] | select(.id=="#atproto_pds") | .serviceEndpoint')
-  for c in link.ident.endorsement com.publicdomainrelay.temp.market.association; do
+  for c in link.ident.endorsement computer.socialweb.market.association; do
     curl -s "$P/xrpc/com.atproto.repo.getRecord?repo=$2&collection=$c&rkey=$1" | jq -c '.value // .error'
   done
   socialweb-computer internal association "$1" | jq -c '{roots, errors}'
@@ -757,12 +757,12 @@ sudo -n -u swc-bidder env HOME=/var/lib/socialweb-computer/swc-bidder KUBECONFIG
 
 Pin the released VM's `vm.terminated` with one getRecord (0008 "Pinning the
 vm.terminated record", step 2). The gateway journal names the receipt URI
-(`at://<bidder DID>/com.publicdomainrelay.temp.market.receipt/receipt-<hex>`);
+(`at://<bidder DID>/computer.socialweb.market.receipt/receipt-<hex>`);
 the record is `deleted_on_request` with a `vm.delete` request ref:
 
 ```bash
 RK=termination-payload-$(printf 'terminated:%s' "$RECEIPT_URI" | sha256sum | cut -c1-32)
-goat get "at://<bidder DID>/com.publicdomainrelay.temp.compute.events.vm.terminated/$RK" | jq -c '{reason, request: .request.uri}'
+goat get "at://<bidder DID>/computer.socialweb.compute.events.vm.terminated/$RK" | jq -c '{reason, request: .request.uri}'
 ```
 
 After the last step the claim list is empty and no host runs a firecracker.
@@ -786,7 +786,7 @@ On the oauthQr bidder, define the heartbeat reader:
 ```bash
 BOB=$(ssh hat-7 "sudo -n -u swc-bidder env HOME=/var/lib/socialweb-computer/swc-bidder KUBECONFIG=$H7_K kubectl get marketidentities.socialweb.computer bidder -o jsonpath='{.status.did}'")
 PDS=$(ssh hat-7 "sudo -n -u swc-bidder env HOME=/var/lib/socialweb-computer/swc-bidder KUBECONFIG=$H7_K kubectl get marketidentities.socialweb.computer bidder -o jsonpath='{.status.pdsUrl}'")
-hb() { curl -sS "$PDS/xrpc/com.atproto.repo.getRecord?repo=$BOB&collection=com.publicdomainrelay.temp.market.heartbeat&rkey=self" | jq -r .value.createdAt; }
+hb() { curl -sS "$PDS/xrpc/com.atproto.repo.getRecord?repo=$BOB&collection=computer.socialweb.market.heartbeat&rkey=self" | jq -r .value.createdAt; }
 ```
 
 Pause only Bidder and wait until the Bidder runs the paused generation
@@ -848,7 +848,7 @@ Read the offering endpoints with one getRecord (`D7` and `D9` from section 4):
 
 ```bash
 for D in "$D7" "$D9"; do
-  goat get "at://$D/com.publicdomainrelay.temp.market.offering/self" | jq -c '[.endpoints[].kind], has("endpointUrl")'
+  goat get "at://$D/computer.socialweb.market.offering/self" | jq -c '[.endpoints[].kind], has("endpointUrl")'
 done
 ```
 
@@ -892,8 +892,8 @@ release, on this host, against the prod market. The guest reaches
 ### hat-7 signs in again after a scope change
 
 An oauthQr session keeps the scope it was granted at sign-in. Plan 0034 added
-`com.publicdomainrelay.temp.compute.events.guest.publicKey` and
-`com.publicdomainrelay.temp.compute.events.guest.signalWebRTC` to the bidder
+`computer.socialweb.compute.events.guest.publicKey` and
+`computer.socialweb.compute.events.guest.signalWebRTC` to the bidder
 and requester role scopes (`internal/atproto/oauth/scope.go`). hat-7's identity
 stays `Ready` on its old session after the upgrade, and nothing asks for a new
 QR on its own; its PDS then refuses the bidder's writes of those records, so

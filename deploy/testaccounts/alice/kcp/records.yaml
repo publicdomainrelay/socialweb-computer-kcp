@@ -35,10 +35,10 @@ metadata:
     socialweb.computer/declared-state: testaccounts
 spec:
   repoRef: {group: socialweb.computer, kind: AtprotoRepo, name: repo-did-plc-lpfuqerea3deuoyrn7ojser4}
-  collection: com.publicdomainrelay.temp.market.association
+  collection: computer.socialweb.market.association
   rkey: "did:plc:jjcsg5fg3ujd22ywuxg4lr72"
   deletionPolicy: Retain
-  record: {"$type": "com.publicdomainrelay.temp.market.association", "agent": "did:plc:jjcsg5fg3ujd22ywuxg4lr72", "createdAt": "2026-11-11T00:00:00Z"}
+  record: {"$type": "computer.socialweb.market.association", "agent": "did:plc:jjcsg5fg3ujd22ywuxg4lr72", "createdAt": "2026-11-11T00:00:00Z"}
 ---
 apiVersion: socialweb.computer/v1alpha1
 kind: AtprotoRecord
@@ -105,7 +105,7 @@ metadata:
     socialweb.computer/declared-state: testaccounts
 spec:
   repoRef: {group: socialweb.computer, kind: AtprotoRepo, name: repo-did-plc-lpfuqerea3deuoyrn7ojser4}
-  collection: com.publicdomainrelay.temp.auth.allowlist.rbacDid
+  collection: computer.socialweb.auth.allowlist.rbacDid
   rkey: 00000mr1p4hyu000
   deletionPolicy: Retain
-  record: {"$type": "com.publicdomainrelay.temp.auth.allowlist.rbacDid", "allowed": {"allowSelf": ["did:plc:lpfuqerea3deuoyrn7ojser4"]}, "createdAt": "2026-07-01T06:29:59.670Z", "protects": {"allowSelf": {"scope": "account.auth", "service": ""}}}
+  record: {"$type": "computer.socialweb.auth.allowlist.rbacDid", "allowed": {"allowSelf": ["did:plc:lpfuqerea3deuoyrn7ojser4"]}, "createdAt": "2026-07-01T06:29:59.670Z", "protects": {"allowSelf": {"scope": "account.auth", "service": ""}}}

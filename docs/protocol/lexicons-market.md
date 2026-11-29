@@ -1,8 +1,8 @@
 # lexicons-market: one row per lexicon
 
-- reference rows for every lexicon under `lexicons/com/publicdomainrelay/temp/` except `cluster.*` ([infra.md](infra.md#compublicdomainrelaytempcluster)) and `badgeBlueKeys` ([identity.md](identity.md#badgebluekeys)), plus the two NSIDs here that have no lexicon file
+- reference rows for every lexicon under `lexicons/computer/socialweb/` except `cluster.*` ([infra.md](infra.md#computersocialwebcluster)) and `badgeBlueKeys` ([identity.md](identity.md#badgebluekeys)), plus the two NSIDs here that have no lexicon file
 - the flows: [market.md](market.md) (rfp to release), [guest-events.md](guest-events.md) (events under a receipt); steps S3 to S9: [README.md](README.md#end-to-end-sequence)
-- headings drop the prefix `com.publicdomainrelay.temp.`; file paths are under `lexicons/com/publicdomainrelay/temp/`
+- headings drop the prefix `computer.socialweb.`; file paths are under `lexicons/computer/socialweb/`
 - the Go types are generated from these files into `internal/atproto/market/zz_generated.lexicons.go` (`go generate` in `internal/atproto/market/nsid.go`)
 - "defined, not written": the lexicon and its NSID constant exist, but no Go code in this repo writes the record
 
@@ -669,8 +669,8 @@
 
 | item | value |
 |---|---|
-| file | none. `SecretsNSID` = `com.publicdomainrelay.temp.compute.secrets`, `SecretsRoute` in `internal/market/requester/secrets.go` |
-| type | query-shaped HTTP route: `GET /xrpc/com.publicdomainrelay.temp.compute.secrets.getSecrets/<contract>` |
+| file | none. `SecretsNSID` = `computer.socialweb.compute.secrets`, `SecretsRoute` in `internal/market/requester/secrets.go` |
+| type | query-shaped HTTP route: `GET /xrpc/computer.socialweb.compute.secrets.getSecrets/<contract>` |
 | auth | `Authorization: Bearer <workload identity token>`; audience `api://ATProto?actx=<requester DID>`; subject claim must match the contract's grant |
 | output | JSON array `[{path, value, mode?}]`; 401 `AuthenticationRequired`, `InvalidToken`; 503 `NotReady` |
 | served by | requester ingress: `internal/services/requester/routes.go` -> `Requester.Secrets` |

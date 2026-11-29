@@ -92,7 +92,7 @@ func (q *Requester) reportMarketEvent(log *slog.Logger, parsed *GuestEvent) {
 	if kill || market.IsMemoryEventNSID(parsed.Kind) {
 		level = slog.LevelWarn
 	}
-	log.Log(context.Background(), level, "requester_market_event", "event", strings.TrimPrefix(parsed.Kind, "com.publicdomainrelay.temp.compute.events."),
+	log.Log(context.Background(), level, "requester_market_event", "event", strings.TrimPrefix(parsed.Kind, "computer.socialweb.compute.events."),
 		"kill", kill, "uri", parsed.Event.URI, "payload", payload)
 }
 

@@ -140,7 +140,7 @@ flowchart LR
 
 ## Market Protocol
 
-- lexicons: `lexicons/` (NSID prefix `com.publicdomainrelay.temp.`)
+- lexicons: `lexicons/` (NSID prefix `computer.socialweb.`)
 - every lexicon, field by field, with its sequence step: [protocol/README.md](protocol/README.md)
 - applications talk ONLY over this protocol. a shared kcp is never a data channel
 
