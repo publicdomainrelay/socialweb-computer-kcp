@@ -74,8 +74,10 @@ export interface PolicyEvalCtx {
   rootRequesterDid: string;
   resolve: (ref: StrongRef) => Promise<Record<string, unknown>>;
   resolveOperatorDid: (did: string) => Promise<string | null>;
-  /** Vouch/follow set for a DID. Host-brokered so policies stay pure. */
+  /** Vouch set for a DID. Host-brokered so policies stay pure. */
   getVouchedDids: (did: string) => Promise<Set<string>>;
+  /** app.bsky.graph.follow set for a DID (the DIDs it follows). Host-brokered; empty when the host read none. */
+  getFollowedDids: (did: string) => Promise<Set<string>>;
   log: (level: string, msg: string, meta?: Record<string, unknown>) => void;
   policyRef?: StrongRef;
   /** The workload a bidder is being asked to run. */
@@ -97,6 +99,7 @@ export interface TrustQuery {
   sameOperator(a: string, b: string): boolean | undefined;
   isVouched(voucher: string, vouchee: string): boolean;
   vouchedBy(voucher: string): ReadonlySet<string>;
+  followedBy(follower: string): ReadonlySet<string>;
   trustedOperators(): ReadonlySet<string>;
   associatedWith(operatorDid: string): ReadonlySet<string>;
 }

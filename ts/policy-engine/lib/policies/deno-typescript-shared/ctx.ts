@@ -66,6 +66,8 @@ export interface PolicyEvalCtxImplOpts {
   resolveOperatorDid?: (did: string) => Promise<string | null>;
   /** The host trust snapshot's vouch lookup. Default: rejects. */
   getVouchedDids?: (did: string) => Promise<Set<string>>;
+  /** The host trust snapshot's follow lookup. Default: no follows. */
+  getFollowedDids?: (did: string) => Promise<Set<string>>;
   /** Override the default structured logger. */
   log?: (level: string, msg: string, meta?: Record<string, unknown>) => void;
 }
@@ -94,6 +96,7 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
   readonly #resolve: (ref: StrongRef) => Promise<Record<string, unknown>>;
   readonly #resolveOperatorDid: (did: string) => Promise<string | null>;
   readonly #getVouchedDids: (did: string) => Promise<Set<string>>;
+  readonly #getFollowedDids: (did: string) => Promise<Set<string>>;
   readonly #log: ((level: string, msg: string, meta?: Record<string, unknown>) => void) | undefined;
 
   constructor(opts: PolicyEvalCtxImplOpts) {
@@ -119,6 +122,7 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
     this.#resolve = opts.resolve ?? ((ref) => this.#resolveCached(ref));
     this.#resolveOperatorDid = opts.resolveOperatorDid ?? noTrustSnapshot;
     this.#getVouchedDids = opts.getVouchedDids ?? noTrustSnapshot;
+    this.#getFollowedDids = opts.getFollowedDids ?? (() => Promise.resolve(new Set<string>()));
   }
 
   /** Satisfies PolicyEvalCtx.resolve — getRecord on the strongRef, cached under rec/<uri>/<cid> when a store is present. */
@@ -134,6 +138,11 @@ export class PolicyEvalCtxImpl implements PolicyEvalCtx {
   /** Satisfies PolicyEvalCtx.getVouchedDids from the injected snapshot. */
   async getVouchedDids(did: string): Promise<Set<string>> {
     return this.#getVouchedDids(did);
+  }
+
+  /** Satisfies PolicyEvalCtx.getFollowedDids from the injected snapshot (empty when the host read no follows). */
+  async getFollowedDids(did: string): Promise<Set<string>> {
+    return this.#getFollowedDids(did);
   }
 
   /** Satisfies PolicyEvalCtx.log — JSON structured, always stderr so callers
@@ -251,6 +260,7 @@ export interface CreatePolicyCtxInput {
   resolve?: (ref: StrongRef) => Promise<Record<string, unknown>>;
   resolveOperatorDid?: (did: string) => Promise<string | null>;
   getVouchedDids?: (did: string) => Promise<Set<string>>;
+  getFollowedDids?: (did: string) => Promise<Set<string>>;
   log?: (level: string, msg: string, meta?: Record<string, unknown>) => void;
 }
 
@@ -317,6 +327,7 @@ export async function createPolicyCtx(input: CreatePolicyCtxInput): Promise<Poli
     resolve: input.resolve,
     resolveOperatorDid: input.resolveOperatorDid,
     getVouchedDids: input.getVouchedDids,
+    getFollowedDids: input.getFollowedDids,
     log: input.log,
   });
 
@@ -358,6 +369,7 @@ export async function createPolicyCtx(input: CreatePolicyCtxInput): Promise<Poli
     resolve: input.resolve,
     resolveOperatorDid: input.resolveOperatorDid,
     getVouchedDids: input.getVouchedDids,
+    getFollowedDids: input.getFollowedDids,
     log: input.log,
   });
 }

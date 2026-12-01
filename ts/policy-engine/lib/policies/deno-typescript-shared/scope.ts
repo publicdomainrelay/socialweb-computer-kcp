@@ -81,25 +81,24 @@ export async function buildTrustSnapshot(
   getVouchedDids: (did: string) => Promise<Set<string>>,
   selfDid: string,
   counterpartyDid: string,
+  getFollowedDids: (did: string) => Promise<Set<string>> = () => Promise.resolve(new Set<string>()),
 ): Promise<TrustQuery> {
   const selfOp = (await resolveOperatorDid(selfDid)) ?? selfDid;
   const coOp = await resolveOperatorDid(counterpartyDid);
 
   const vouchSets = new Map<string, Set<string>>();
-  const vouches = async (did: string): Promise<Set<string>> => {
-    let s = vouchSets.get(did);
-    if (!s) {
-      s = await getVouchedDids(did);
-      vouchSets.set(did, s);
-    }
-    return s;
+  const followSets = new Map<string, Set<string>>();
+  const read = async (did: string): Promise<void> => {
+    if (vouchSets.has(did)) return;
+    vouchSets.set(did, await getVouchedDids(did));
+    followSets.set(did, await getFollowedDids(did));
   };
 
   const trustedOps = new Set<string>([selfDid, selfOp]);
-  await vouches(selfDid);
-  await vouches(selfOp);
-  if (coOp && coOp !== selfDid && coOp !== selfOp) await vouches(coOp);
-  if (counterpartyDid && !trustedOps.has(counterpartyDid)) await vouches(counterpartyDid);
+  await read(selfDid);
+  await read(selfOp);
+  if (coOp && coOp !== selfDid && coOp !== selfOp) await read(coOp);
+  if (counterpartyDid && !trustedOps.has(counterpartyDid)) await read(counterpartyDid);
 
   const operatorOf = new Map<string, string>([[selfDid, selfOp]]);
   if (coOp) operatorOf.set(counterpartyDid, coOp);
@@ -115,6 +114,7 @@ export async function buildTrustSnapshot(
     },
     isVouched: (voucher, vouchee) => vouchSets.get(voucher)?.has(vouchee) ?? false,
     vouchedBy: (voucher) => vouchSets.get(voucher) ?? new Set<string>(),
+    followedBy: (follower) => followSets.get(follower) ?? new Set<string>(),
     trustedOperators: () => trustedOps,
     associatedWith: () => new Set<string>(),
   };
@@ -138,6 +138,7 @@ export interface ScopeDecideOpts {
   counterpartyDid: string;
   resolveOperatorDid: (did: string) => Promise<string | null>;
   getVouchedDids: (did: string) => Promise<Set<string>>;
+  getFollowedDids?: (did: string) => Promise<Set<string>>;
 }
 
 /**
@@ -149,7 +150,7 @@ export interface ScopeDecideOpts {
  * evaluate on undefined.
  */
 export async function scopeDecide(opts: ScopeDecideOpts): Promise<PolicyResult | undefined> {
-  const { registry, named, perspective, selfDid, counterpartyDid, resolveOperatorDid, getVouchedDids } = opts;
+  const { registry, named, perspective, selfDid, counterpartyDid, resolveOperatorDid, getVouchedDids, getFollowedDids } = opts;
   if (!Array.isArray(named) || named.length === 0) return undefined;
 
   let snapshot: TrustQuery | undefined;
@@ -177,7 +178,7 @@ export async function scopeDecide(opts: ScopeDecideOpts): Promise<PolicyResult |
     const needsSnapshot = policy.needsTrustSnapshot === true || policy.needsVouchSet === true;
     if (needsSnapshot && !snapshot) {
       try {
-        snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
+        snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid, getFollowedDids);
       } catch (err) {
         firstDeny ??= { allow: false, violations: [{ msg: `scope denied by ${name}: ${String(err)}`, policyId: name }] };
         continue;

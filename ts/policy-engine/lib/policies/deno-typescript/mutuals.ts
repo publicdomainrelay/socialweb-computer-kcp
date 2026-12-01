@@ -17,7 +17,7 @@ export function createBidderMutualPolicy(): TrustPolicy {
   return {
     kind: "trust",
     name: BIDDER_MUTUALS_POLICY_NAME,
-    description: "Only bid on RFPs from a requester whose operator mutually follows the bidder on Bluesky.",
+    description: "Only bid on RFPs from a requester whose operator and the bidder's operator follow each other (app.bsky.graph.follow).",
     needsVouchSet: true,
     needsTrustSnapshot: true,
     decide,
@@ -29,7 +29,7 @@ export function createRequesterMutualPolicy(): TrustPolicy {
   return {
     kind: "trust",
     name: REQUESTER_MUTUALS_POLICY_NAME,
-    description: "Only accept bids from a bidder whose operator mutually follows the requester on Bluesky.",
+    description: "Only accept bids from a bidder whose operator and the requester's operator follow each other (app.bsky.graph.follow).",
     needsVouchSet: true,
     needsTrustSnapshot: true,
     decide,

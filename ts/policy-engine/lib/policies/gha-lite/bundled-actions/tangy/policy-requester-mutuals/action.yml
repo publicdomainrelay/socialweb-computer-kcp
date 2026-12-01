@@ -1,6 +1,6 @@
 name: Tangled Requester Mutuals Policy
 description: >
-  Only accept bids from a bidder whose operator mutually follows the requester on Bluesky. Evaluates the requester-mutuals policy via deno-typescript-shared and
+  Only accept bids from a bidder whose operator and the requester's operator follow each other (app.bsky.graph.follow). Evaluates the requester-mutuals policy via deno-typescript-shared and
   memoizes the verdict in the policy engine's JSON-object cache.
 inputs:
   self-did:

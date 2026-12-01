@@ -96,6 +96,8 @@ function onePolicyRegistry(policy: Policy): PolicyRegistry {
 interface TrustInput {
   operatorOf: Record<string, string>;
   vouchedBy: Record<string, string[]>;
+  /** Present only when the host read follows (a run that names mutuals). */
+  followedBy?: Record<string, string[]>;
   trustedOperators: string[];
 }
 
@@ -113,6 +115,7 @@ function trustResolvers(
 ): {
   resolveOperatorDid: (did: string) => Promise<string | null>;
   getVouchedDids: (did: string) => Promise<Set<string>>;
+  getFollowedDids: (did: string) => Promise<Set<string>>;
 } | undefined {
   const entry = store.get(`trust/${counterpartyDid}`);
   if (!entry) return undefined;
@@ -122,10 +125,12 @@ function trustResolvers(
   };
   const operatorOf = parse("operatorOf.json") as TrustInput["operatorOf"] | undefined;
   const vouchedBy = parse("vouchedBy.json") as TrustInput["vouchedBy"] | undefined;
+  const followedBy = (parse("followedBy.json") ?? {}) as NonNullable<TrustInput["followedBy"]>;
   if (!operatorOf || !vouchedBy) return undefined;
   return {
     resolveOperatorDid: async (did) => operatorOf[did] ?? null,
     getVouchedDids: async (did) => new Set(vouchedBy[did] ?? []),
+    getFollowedDids: async (did) => new Set(followedBy[did] ?? []),
   };
 }
 
@@ -177,6 +182,7 @@ async function evaluateScope(
     rootRequesterDid,
     resolveOperatorDid: tr?.resolveOperatorDid,
     getVouchedDids: tr?.getVouchedDids,
+    getFollowedDids: tr?.getFollowedDids,
     store,
   });
 
@@ -188,6 +194,7 @@ async function evaluateScope(
     counterpartyDid,
     resolveOperatorDid: (did) => ctx.resolveOperatorDid(did),
     getVouchedDids: (did) => ctx.getVouchedDids(did),
+    getFollowedDids: (did) => ctx.getFollowedDids(did),
   });
 
   if (verdict !== undefined) {
@@ -250,6 +257,7 @@ export async function evaluatePolicyAction(policy: Policy): Promise<void> {
     // action answers trust queries from it instead of re-reading the network.
     resolveOperatorDid: tr?.resolveOperatorDid,
     getVouchedDids: tr?.getVouchedDids,
+    getFollowedDids: tr?.getFollowedDids,
     rfp: inputJson<PolicyRecord>("rfp"),
     bid: inputJson<PolicyRecord>("bid"),
     accept: inputJson<PolicyRecord>("accept"),

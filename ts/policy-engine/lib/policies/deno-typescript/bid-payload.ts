@@ -3,7 +3,7 @@ import type { WorkPolicy } from "@publicdomainrelay/policy-deno-typescript-share
 export const BID_PAYLOAD_FILTER_POLICY_NAME = "bid-payload";
 
 export function createBidPayloadFilterPolicy(): WorkPolicy {
-  const DEFAULT_ALLOWED = ["com.publicdomainrelay.temp.market.bids.free"];
+  const DEFAULT_ALLOWED = ["computer.socialweb.market.bids.free"];
   return {
     kind: "work",
     name: BID_PAYLOAD_FILTER_POLICY_NAME,

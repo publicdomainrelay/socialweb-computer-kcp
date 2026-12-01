@@ -9290,6 +9290,7 @@ var PolicyEvalCtxImpl = class {
   #resolve;
   #resolveOperatorDid;
   #getVouchedDids;
+  #getFollowedDids;
   #log;
   constructor(opts) {
     const self = opts.selfDid;
@@ -9314,6 +9315,7 @@ var PolicyEvalCtxImpl = class {
     this.#resolve = opts.resolve ?? ((ref) => this.#resolveCached(ref));
     this.#resolveOperatorDid = opts.resolveOperatorDid ?? noTrustSnapshot;
     this.#getVouchedDids = opts.getVouchedDids ?? noTrustSnapshot;
+    this.#getFollowedDids = opts.getFollowedDids ?? (() => Promise.resolve(/* @__PURE__ */ new Set()));
   }
   /** Satisfies PolicyEvalCtx.resolve — getRecord on the strongRef, cached under rec/<uri>/<cid> when a store is present. */
   async resolve(ref) {
@@ -9326,6 +9328,10 @@ var PolicyEvalCtxImpl = class {
   /** Satisfies PolicyEvalCtx.getVouchedDids from the injected snapshot. */
   async getVouchedDids(did) {
     return this.#getVouchedDids(did);
+  }
+  /** Satisfies PolicyEvalCtx.getFollowedDids from the injected snapshot (empty when the host read no follows). */
+  async getFollowedDids(did) {
+    return this.#getFollowedDids(did);
   }
   /** Satisfies PolicyEvalCtx.log — JSON structured, always stderr so callers
    * (the raw-deno CLI, the gha-lite actions) keep stdout for their machine
@@ -9464,6 +9470,7 @@ async function createPolicyCtx(input2) {
     resolve: input2.resolve,
     resolveOperatorDid: input2.resolveOperatorDid,
     getVouchedDids: input2.getVouchedDids,
+    getFollowedDids: input2.getFollowedDids,
     log: input2.log
   });
   const hydrate = async (r) => {
@@ -9505,6 +9512,7 @@ async function createPolicyCtx(input2) {
     resolve: input2.resolve,
     resolveOperatorDid: input2.resolveOperatorDid,
     getVouchedDids: input2.getVouchedDids,
+    getFollowedDids: input2.getFollowedDids,
     log: input2.log
   });
 }
@@ -9559,26 +9567,24 @@ function tryResolvePolicyName(registry, name2, perspective) {
   }
   return void 0;
 }
-async function buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid) {
+async function buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid, getFollowedDids = () => Promise.resolve(/* @__PURE__ */ new Set())) {
   const selfOp = await resolveOperatorDid(selfDid) ?? selfDid;
   const coOp = await resolveOperatorDid(counterpartyDid);
   const vouchSets = /* @__PURE__ */ new Map();
-  const vouches = async (did) => {
-    let s = vouchSets.get(did);
-    if (!s) {
-      s = await getVouchedDids(did);
-      vouchSets.set(did, s);
-    }
-    return s;
+  const followSets = /* @__PURE__ */ new Map();
+  const read2 = async (did) => {
+    if (vouchSets.has(did)) return;
+    vouchSets.set(did, await getVouchedDids(did));
+    followSets.set(did, await getFollowedDids(did));
   };
   const trustedOps = /* @__PURE__ */ new Set([
     selfDid,
     selfOp
   ]);
-  await vouches(selfDid);
-  await vouches(selfOp);
-  if (coOp && coOp !== selfDid && coOp !== selfOp) await vouches(coOp);
-  if (counterpartyDid && !trustedOps.has(counterpartyDid)) await vouches(counterpartyDid);
+  await read2(selfDid);
+  await read2(selfOp);
+  if (coOp && coOp !== selfDid && coOp !== selfOp) await read2(coOp);
+  if (counterpartyDid && !trustedOps.has(counterpartyDid)) await read2(counterpartyDid);
   const operatorOf = /* @__PURE__ */ new Map([
     [
       selfDid,
@@ -9597,6 +9603,7 @@ async function buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, c
     },
     isVouched: (voucher, vouchee) => vouchSets.get(voucher)?.has(vouchee) ?? false,
     vouchedBy: (voucher) => vouchSets.get(voucher) ?? /* @__PURE__ */ new Set(),
+    followedBy: (follower) => followSets.get(follower) ?? /* @__PURE__ */ new Set(),
     trustedOperators: () => trustedOps,
     associatedWith: () => /* @__PURE__ */ new Set()
   };
@@ -9609,7 +9616,7 @@ function flatVouched(query) {
   return out;
 }
 async function scopeDecide(opts) {
-  const { registry, named, perspective, selfDid, counterpartyDid, resolveOperatorDid, getVouchedDids } = opts;
+  const { registry, named, perspective, selfDid, counterpartyDid, resolveOperatorDid, getVouchedDids, getFollowedDids } = opts;
   if (!Array.isArray(named) || named.length === 0) return void 0;
   let snapshot;
   let abstained = false;
@@ -9635,7 +9642,7 @@ async function scopeDecide(opts) {
     const needsSnapshot = policy.needsTrustSnapshot === true || policy.needsVouchSet === true;
     if (needsSnapshot && !snapshot) {
       try {
-        snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid);
+        snapshot = await buildTrustSnapshot(resolveOperatorDid, getVouchedDids, selfDid, counterpartyDid, getFollowedDids);
       } catch (err) {
         firstDeny ??= {
           allow: false,
@@ -9732,10 +9739,12 @@ function trustResolvers(store, counterpartyDid) {
   };
   const operatorOf = parse("operatorOf.json");
   const vouchedBy = parse("vouchedBy.json");
+  const followedBy = parse("followedBy.json") ?? {};
   if (!operatorOf || !vouchedBy) return void 0;
   return {
     resolveOperatorDid: async (did) => operatorOf[did] ?? null,
-    getVouchedDids: async (did) => new Set(vouchedBy[did] ?? [])
+    getVouchedDids: async (did) => new Set(vouchedBy[did] ?? []),
+    getFollowedDids: async (did) => new Set(followedBy[did] ?? [])
   };
 }
 function needsTrustSnapshot(policy) {
@@ -9784,6 +9793,7 @@ async function evaluateScope(policy, opts) {
     rootRequesterDid,
     resolveOperatorDid: tr?.resolveOperatorDid,
     getVouchedDids: tr?.getVouchedDids,
+    getFollowedDids: tr?.getFollowedDids,
     store
   });
   const verdict = await scopeDecide({
@@ -9798,7 +9808,8 @@ async function evaluateScope(policy, opts) {
     selfDid,
     counterpartyDid,
     resolveOperatorDid: (did) => ctx.resolveOperatorDid(did),
-    getVouchedDids: (did) => ctx.getVouchedDids(did)
+    getVouchedDids: (did) => ctx.getVouchedDids(did),
+    getFollowedDids: (did) => ctx.getFollowedDids(did)
   });
   if (verdict !== void 0) {
     await writeOutputs({
@@ -9871,6 +9882,7 @@ async function evaluatePolicyAction(policy) {
     // action answers trust queries from it instead of re-reading the network.
     resolveOperatorDid: tr?.resolveOperatorDid,
     getVouchedDids: tr?.getVouchedDids,
+    getFollowedDids: tr?.getFollowedDids,
     rfp: inputJson("rfp"),
     bid: inputJson("bid"),
     accept: inputJson("accept"),
